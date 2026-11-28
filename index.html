@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>启禾模考 · 账号登录</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar"><span class="brand">启禾模考</span></header>
+
+  <div id="config-warning" class="notice hidden"></div>
+
+  <main class="wrap">
+    <!-- 未登录：登录 / 注册 / 找回密码 -->
+    <section id="auth-view" class="card hidden">
+      <div class="tabs">
+        <button class="tab active" data-tab="login" type="button">登录</button>
+        <button class="tab" data-tab="signup" type="button">注册</button>
+      </div>
+
+      <form id="login-form" class="pane active">
+        <label>邮箱
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>密码
+          <input type="password" name="password" required autocomplete="current-password" placeholder="至少 6 位">
+        </label>
+        <button type="submit" class="btn primary">登录</button>
+        <button type="button" id="to-forgot" class="link">忘记密码？</button>
+      </form>
+
+      <form id="signup-form" class="pane">
+        <label>邮箱
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>密码
+          <input type="password" name="password" required autocomplete="new-password" placeholder="至少 6 位">
+        </label>
+        <button type="submit" class="btn primary">注册并登录</button>
+      </form>
+
+      <form id="forgot-form" class="pane">
+        <p class="hint">输入注册邮箱，我们会发送重置密码链接。</p>
+        <label>邮箱
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <button type="submit" class="btn primary">发送重置邮件</button>
+        <button type="button" id="back-login" class="link">返回登录</button>
+      </form>
+
+      <p id="auth-msg" class="msg"></p>
+    </section>
+
+    <!-- 已登录：占位页 -->
+    <section id="app-view" class="card hidden">
+      <p class="hint">已登录账号</p>
+      <p class="email" id="user-email"></p>
+      <div class="placeholder">
+        <div class="placeholder-title">模拟考试</div>
+        <div class="placeholder-text">功能建设中……</div>
+      </div>
+      <button id="logout-btn" class="btn" type="button">退出登录</button>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
