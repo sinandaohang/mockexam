@@ -288,7 +288,8 @@
   // ---------- 计时 ----------
   function setTimerText(remain, done) {
     const el = $("#exam-timer");
-    if (done || submitted) { el.classList.remove("warn"); el.textContent = "已交卷"; return; }
+    if (done || submitted) { el.classList.remove("warn"); el.style.display = "none"; return; }
+    el.style.display = "";
     const mm = Math.floor(Math.max(0, remain) / 60), ss = Math.max(0, remain) % 60;
     el.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
     el.classList.toggle("warn", remain <= 300);
