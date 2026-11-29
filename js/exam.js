@@ -14,12 +14,14 @@
 
   const paperId = new URLSearchParams(location.search).get("paper");
   const LETTERS = "ABCDEFG";
+  const PC_MQ = window.matchMedia("(min-width: 760px)");
 
   let paper = null;
   let sections = [], sectionsById = {}, materialsById = {}, questions = [];
-  let answers = {}, marks = new Set();
+  let answers = {};
   let idx = 0, submitted = false, startedAt = Date.now(), elapsedSec = 0;
   let durationSec = 120 * 60, timerId = null;
+  let pcMode = PC_MQ.matches;
 
   const storeKey = () => "mockexam_exam_" + paperId;
 
@@ -30,7 +32,7 @@
   function save() {
     if (!paper) return;
     try {
-      localStorage.setItem(storeKey(), JSON.stringify({ answers, marks: [...marks], startedAt, submitted, elapsed: elapsedSec }));
+      localStorage.setItem(storeKey(), JSON.stringify({ answers, startedAt, submitted, elapsed: elapsedSec }));
     } catch (e) {}
   }
   function restore() {
@@ -38,7 +40,6 @@
       const r = JSON.parse(localStorage.getItem(storeKey()) || "null");
       if (!r) return;
       answers = r.answers || {};
-      marks = new Set(r.marks || []);
       startedAt = r.startedAt || Date.now();
       submitted = !!r.submitted;
       elapsedSec = r.elapsed || 0;
@@ -89,32 +90,64 @@
   function bindStatic() {
     $("#btn-prev").addEventListener("click", () => go(idx - 1));
     $("#btn-next").addEventListener("click", () => go(idx + 1));
-    $("#btn-mark").addEventListener("click", toggleMark);
     $("#btn-sheet").addEventListener("click", openSheet);
     $("#sheet-close").addEventListener("click", closeSheet);
     $("#sheet-mask").addEventListener("click", closeSheet);
     $("#exam-submit").addEventListener("click", askSubmit);
     $("#modal-mask").addEventListener("click", (e) => { if (e.target.id === "modal-mask") closeModal(); });
+    PC_MQ.addEventListener("change", (e) => { pcMode = e.matches; render(); });
   }
 
   function go(n) {
     if (n < 0 || n >= questions.length) return;
     idx = n;
+    if (pcMode) {
+      const el = document.getElementById("q-" + n);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      updateFoot();
+      return;
+    }
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function toggleMark() {
-    if (submitted) return;
-    const q = questions[idx];
-    if (marks.has(q.question_no)) marks.delete(q.question_no); else marks.add(q.question_no);
-    save();
-    updateFoot();
-    if (!$("#sheet").classList.contains("hidden")) renderSheet();
-  }
-
   // ---------- 渲染 ----------
   function render() {
+    if (pcMode) renderAll();
+    else renderOne();
+  }
+
+  function qHead(i, sec) {
+    return `<div class="q-head"><span class="q-no">第 ${i + 1} 题</span><span class="q-badge">${esc(sec ? sec.name : "")} · ${questions[i].question_type === 1 ? "单选" : "主观"}</span></div>`;
+  }
+
+  function analysisHtml(q) {
+    const correct = q.correct_options || [];
+    const ua = answers[q.question_no];
+    const ok = ua != null && correct.indexOf(ua) !== -1;
+    const letters = correct.map((x) => LETTERS[x] || x + 1).join("");
+    return `<div class="analysis ${ok ? "ok" : "wrong"}"><div class="analysis-head">${ua == null ? "未作答" : ok ? "回答正确" : "回答错误"} · 正确答案：${letters}</div><div class="analysis-body">${q.analysis || "暂无解析"}</div></div>`;
+  }
+
+  function optsHtml(q, i) {
+    const ua = answers[q.question_no];
+    const correct = q.correct_options || [];
+    let html = `<div class="opts" data-i="${i}">`;
+    (q.options || []).forEach((opt, oi) => {
+      let cls = "opt";
+      if (submitted) {
+        if (correct.indexOf(oi) !== -1) cls += " correct";
+        else if (ua === oi) cls += " wrong";
+      } else if (ua === oi) {
+        cls += " selected";
+      }
+      html += `<button class="${cls}" data-i="${i}" data-oi="${oi}" ${submitted ? "disabled" : ""}><span class="opt-letter">${LETTERS[oi] || oi + 1}</span><span class="opt-content">${opt}</span></button>`;
+    });
+    return html + `</div>`;
+  }
+
+  // 移动端：单题翻页
+  function renderOne() {
     const q = questions[idx];
     const sec = sectionsById[q.section_id];
     let html = "";
@@ -124,33 +157,57 @@
       const m = materialsById[q.material_id];
       html += `<div class="material-card"><div class="material-title">${esc(m.title || "材料")}</div><div class="material-content">${m.content || ""}</div></div>`;
     }
-    html += `<div class="q-head"><span class="q-no">第 ${idx + 1} 题</span><span class="q-badge">${esc(sec ? sec.name : "")} · ${q.question_type === 1 ? "单选" : "主观"}</span></div>`;
-    html += `<div class="q-stem">${q.stem || ""}</div><div class="opts">`;
-    (q.options || []).forEach((opt, oi) => {
-      html += `<button class="opt" data-oi="${oi}" ${submitted ? "disabled" : ""}><span class="opt-letter">${LETTERS[oi] || oi + 1}</span><span class="opt-content">${opt}</span></button>`;
-    });
-    html += `</div>`;
+    html += qHead(idx, sec);
+    html += `<div class="q-stem">${q.stem || ""}</div>`;
+    html += optsHtml(q, idx);
+    if (submitted) html += analysisHtml(q);
 
-    if (submitted) {
-      const correct = q.correct_options || [];
-      const ua = answers[q.question_no];
-      const ok = ua != null && correct.indexOf(ua) !== -1;
-      const letters = correct.map((i) => LETTERS[i] || i + 1).join("");
-      html += `<div class="analysis ${ok ? "ok" : "wrong"}"><div class="analysis-head">${ua == null ? "未作答" : ok ? "回答正确" : "回答错误"} · 正确答案：${letters}</div><div class="analysis-body">${q.analysis || "暂无解析"}</div></div>`;
-    }
     mainEl.innerHTML = html;
-    if (submitted) bindRedo();
+    if (submitted) {
+      bindRedo();
+    } else {
+      mainEl.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => choose(parseInt(b.dataset.oi, 10))));
+    }
+    updateFoot();
+  }
 
-    mainEl.querySelectorAll(".opt").forEach((b, oi) => {
-      if (submitted) {
-        const correct = q.correct_options || [];
-        if (correct.indexOf(oi) !== -1) b.classList.add("correct");
-        else if (answers[q.question_no] === oi) b.classList.add("wrong");
-      } else {
-        if (answers[q.question_no] === oi) b.classList.add("selected");
-        b.addEventListener("click", () => choose(oi));
+  // PC：整卷纵向铺开全部题目
+  function renderAll() {
+    let html = "";
+    if (submitted) html += summaryHtml();
+    let lastSec = null, lastMat = null;
+
+    questions.forEach((q, i) => {
+      const sec = sectionsById[q.section_id];
+      if (q.section_id !== lastSec) {
+        lastSec = q.section_id; lastMat = null;
+        if (sec) html += `<div class="sec-title">${esc(sec.name)}</div>`;
       }
+      if (q.material_id && q.material_id !== lastMat && materialsById[q.material_id]) {
+        const m = materialsById[q.material_id];
+        html += `<div class="material-card"><div class="material-title">${esc(m.title || "材料")}</div><div class="material-content">${m.content || ""}</div></div>`;
+      }
+      lastMat = q.material_id || null;
+
+      html += `<section class="q-block" id="q-${i}">`;
+      html += qHead(i, sec);
+      html += `<div class="q-stem">${q.stem || ""}</div>`;
+      html += optsHtml(q, i);
+      if (submitted) html += analysisHtml(q);
+      html += `</section>`;
     });
+
+    mainEl.innerHTML = html;
+    if (submitted) {
+      bindRedo();
+    } else {
+      mainEl.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
+        const i = parseInt(b.dataset.i, 10), oi = parseInt(b.dataset.oi, 10);
+        setAnswer(i, oi);
+        b.closest(".opts").querySelectorAll(".opt").forEach((x, j) => x.classList.toggle("selected", j === oi));
+        if (!$("#sheet").classList.contains("hidden")) renderSheet();
+      }));
+    }
     updateFoot();
   }
 
@@ -169,25 +226,30 @@
       <button class="redo" id="redo-btn" type="button">重做本卷</button></div>`;
   }
 
-  function choose(oi) {
+  function setAnswer(i, oi) {
     if (submitted) return;
-    const q = questions[idx];
+    const q = questions[i];
     answers[q.question_no] = oi;
     save();
+  }
+
+  function choose(oi) {
+    if (submitted) return;
+    setAnswer(idx, oi);
     mainEl.querySelectorAll(".opt").forEach((b, i) => b.classList.toggle("selected", i === oi));
     updateFoot();
     if (!$("#sheet").classList.contains("hidden")) renderSheet();
+    // 移动端：选完自动跳下一题
+    const next = idx + 1;
+    if (next < questions.length) {
+      setTimeout(() => { if (!submitted && next < questions.length) go(next); }, 240);
+    }
   }
 
   function updateFoot() {
-    $("#btn-prev").disabled = idx <= 0;
-    $("#btn-next").disabled = idx >= questions.length - 1;
-    const q = questions[idx];
-    const marked = marks.has(q.question_no);
-    const mb = $("#btn-mark");
-    mb.classList.toggle("marked", marked);
-    mb.innerHTML = `<span class="mark-ico">${marked ? "★" : "☆"}</span> ${marked ? "已标记" : "标记"}`;
-    mb.disabled = submitted;
+    const prev = $("#btn-prev"), next = $("#btn-next");
+    if (prev) prev.disabled = pcMode || idx <= 0;
+    if (next) next.disabled = pcMode || idx >= questions.length - 1;
   }
 
   // ---------- 答题卡 ----------
@@ -210,9 +272,8 @@
           cls += ua == null ? " empty" : ok ? " ok" : " bad";
         } else {
           if (ua != null) cls += " done";
-          if (marks.has(q.question_no)) cls += " mark";
+          if (!pcMode && i === idx) cls += " cur";
         }
-        if (i === idx) cls += " cur";
         html += `<button class="${cls}" data-idx="${i}">${i + 1}</button>`;
       });
       html += `</div></div>`;
