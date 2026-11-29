@@ -32,16 +32,68 @@
   }
 
   function showAuth() {
+    document.body.classList.remove("mode-app");
     $("#auth-view")?.classList.remove("hidden");
     $("#app-view")?.classList.add("hidden");
   }
   function showApp(user) {
+    document.body.classList.add("mode-app");
     $("#auth-view")?.classList.add("hidden");
     const app = $("#app-view");
     if (!app) return;
     app.classList.remove("hidden");
     const em = $("#user-email");
     if (em) em.textContent = (user && user.email) || "";
+    loadPapers();
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+  function paperDone(id) {
+    try {
+      const r = JSON.parse(localStorage.getItem("mockexam_exam_" + id) || "null");
+      return !!(r && r.submitted);
+    } catch (e) { return false; }
+  }
+  let papersLoaded = false;
+  async function loadPapers() {
+    const list = document.getElementById("paper-list");
+    if (!list || papersLoaded) return;
+    papersLoaded = true;
+    list.innerHTML = '<div class="loading">加载中…</div>';
+    const { data, error } = await client
+      .from("papers")
+      .select("id,source_paper_id,title,year,region,total_questions,duration_minutes")
+      .eq("status", "published")
+      .order("source_paper_id", { ascending: false });
+    if (error) {
+      papersLoaded = false;
+      list.innerHTML = '<div class="empty">加载失败：' + esc(error.message) + "</div>";
+      return;
+    }
+    if (!data.length) { list.innerHTML = '<div class="empty">暂无套卷</div>'; return; }
+    list.innerHTML = data.map((p) => {
+      const done = paperDone(p.id);
+      return `<div class="paper-card" data-id="${p.id}">
+        <div class="paper-card-top">
+          <div class="paper-name">${esc(p.title)}</div>
+          <span class="paper-tag${done ? " done" : ""}">${done ? "已做" : "未做"}</span>
+        </div>
+        <div class="paper-meta">
+          ${p.region ? `<span>${esc(p.region)}</span>` : ""}
+          <span>${p.total_questions || "-"} 题</span>
+          <span>${p.duration_minutes || "-"} 分钟</span>
+        </div>
+        <div class="paper-cta">${done ? "再练一次" : "开始做题"} ›</div>
+      </div>`;
+    }).join("");
+    list.querySelectorAll(".paper-card").forEach((el) => {
+      el.addEventListener("click", () => {
+        location.href = "exam.html?paper=" + encodeURIComponent(el.dataset.id);
+      });
+    });
   }
 
   // 三个面板切换

@@ -53,15 +53,19 @@
       <p id="auth-msg" class="msg"></p>
     </section>
 
-    <!-- 已登录：占位页 -->
-    <section id="app-view" class="card hidden">
-      <p class="hint">已登录账号</p>
-      <p class="email" id="user-email"></p>
-      <div class="placeholder">
-        <div class="placeholder-title">模拟考试</div>
-        <div class="placeholder-text">功能建设中……</div>
-      </div>
-      <button id="logout-btn" class="btn" type="button">退出登录</button>
+    <!-- 已登录：套卷列表 -->
+    <section id="app-view" class="app-view hidden">
+      <header class="app-head">
+        <div class="app-heading">
+          <h2 class="app-h2">选择套卷</h2>
+          <p class="app-sub">点击套卷，进入做题</p>
+        </div>
+        <div class="app-actions">
+          <span id="user-email" class="email"></span>
+          <button id="logout-btn" class="btn small" type="button">退出登录</button>
+        </div>
+      </header>
+      <div id="paper-list" class="paper-list"><div class="loading">加载中…</div></div>
     </section>
   </main>
 
