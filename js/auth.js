@@ -57,6 +57,20 @@
       return !!(r && r.submitted);
     } catch (e) { return false; }
   }
+  // 题目 PDF（原卷）：按“模考N期”映射到 papers/ 下的文件
+  const PAPER_PDF = {
+    2: "papers/mockexam-2.pdf",
+    3: "papers/mockexam-3.pdf",
+    4: "papers/mockexam-4.pdf",
+    5: "papers/mockexam-5.pdf",
+  };
+  const DL_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  function paperPdf(title) {
+    const m = String(title || "").match(/模考\s*([2-9])\s*期/);
+    return m ? PAPER_PDF[m[1]] || null : null;
+  }
+
   let papersLoaded = false;
   async function loadPapers() {
     const list = document.getElementById("paper-list");
@@ -76,10 +90,17 @@
     if (!data.length) { list.innerHTML = '<div class="empty">暂无套卷</div>'; return; }
     list.innerHTML = data.map((p) => {
       const done = paperDone(p.id);
+      const pdf = paperPdf(p.title);
+      const dl = pdf
+        ? `<a class="paper-dl" href="${pdf}" download="${esc(p.title)}.pdf" title="下载试卷 PDF" aria-label="下载试卷 PDF">${DL_SVG}</a>`
+        : "";
       return `<div class="paper-card" data-id="${p.id}">
         <div class="paper-card-top">
           <div class="paper-name">${esc(p.title)}</div>
-          <span class="paper-tag${done ? " done" : ""}">${done ? "已做" : "未做"}</span>
+          <div class="paper-side">
+            <span class="paper-tag${done ? " done" : ""}">${done ? "已做" : "未做"}</span>
+            ${dl}
+          </div>
         </div>
         <div class="paper-meta">
           ${p.region ? `<span>${esc(p.region)}</span>` : ""}
@@ -93,6 +114,9 @@
       el.addEventListener("click", () => {
         location.href = "exam.html?paper=" + encodeURIComponent(el.dataset.id);
       });
+    });
+    list.querySelectorAll(".paper-dl").forEach((a) => {
+      a.addEventListener("click", (e) => e.stopPropagation());
     });
   }
 
