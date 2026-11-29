@@ -1,0 +1,5 @@
+# 本地密钥与缓存（切勿提交）
+scripts/.env
+scripts/.cache/
+__pycache__/
+*.pyc
