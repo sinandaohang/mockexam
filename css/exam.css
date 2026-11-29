@@ -29,14 +29,13 @@
 /* 题目 */
 .q-head { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; }
 .q-no { font-weight: 700; font-size: 15px; }
-.q-badge { font-size: 12px; color: var(--muted); background: #eef0f3; padding: 2px 8px; border-radius: 999px; }
 .q-stem { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 16px; line-height: 1.8; }
 .q-stem p { margin: 0 0 8px; }
 
 /* 选项 */
 .opts { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .opt {
-  display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%;
+  display: flex; gap: 10px; align-items: center; text-align: left; width: 100%;
   background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
   padding: 12px 14px; font-size: 15px; line-height: 1.6; color: var(--text);
   cursor: pointer; font-family: inherit;

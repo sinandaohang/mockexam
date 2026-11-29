@@ -117,8 +117,8 @@
     else renderOne();
   }
 
-  function qHead(i, sec) {
-    return `<div class="q-head"><span class="q-no">第 ${i + 1} 题</span><span class="q-badge">${esc(sec ? sec.name : "")} · ${questions[i].question_type === 1 ? "单选" : "主观"}</span></div>`;
+  function qHead(i) {
+    return `<div class="q-head"><span class="q-no">第 ${i + 1} 题</span></div>`;
   }
 
   function analysisHtml(q) {
@@ -149,7 +149,6 @@
   // 移动端：单题翻页
   function renderOne() {
     const q = questions[idx];
-    const sec = sectionsById[q.section_id];
     let html = "";
     if (submitted) html += summaryHtml();
 
@@ -157,7 +156,7 @@
       const m = materialsById[q.material_id];
       html += `<div class="material-card"><div class="material-title">${esc(m.title || "材料")}</div><div class="material-content">${m.content || ""}</div></div>`;
     }
-    html += qHead(idx, sec);
+    html += qHead(idx);
     html += `<div class="q-stem">${q.stem || ""}</div>`;
     html += optsHtml(q, idx);
     if (submitted) html += analysisHtml(q);
@@ -190,7 +189,7 @@
       lastMat = q.material_id || null;
 
       html += `<section class="q-block" id="q-${i}">`;
-      html += qHead(i, sec);
+      html += qHead(i);
       html += `<div class="q-stem">${q.stem || ""}</div>`;
       html += optsHtml(q, i);
       if (submitted) html += analysisHtml(q);
