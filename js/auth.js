@@ -86,7 +86,7 @@
           <span>${p.total_questions || "-"} 题</span>
           <span>${p.duration_minutes || "-"} 分钟</span>
         </div>
-        <div class="paper-cta">${done ? "再练一次" : "开始做题"} ›</div>
+        <div class="paper-cta">${done ? "查看解析" : "开始做题"} ›</div>
       </div>`;
     }).join("");
     list.querySelectorAll(".paper-card").forEach((el) => {
