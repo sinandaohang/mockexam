@@ -170,31 +170,50 @@
     updateFoot();
   }
 
-  // PC：整卷纵向铺开全部题目
+  function qBlockHtml(q, i) {
+    let h = `<section class="q-block" id="q-${i}">`;
+    h += qHead(i);
+    h += `<div class="q-stem">${q.stem || ""}</div>`;
+    h += optsHtml(q, i);
+    if (submitted) h += analysisHtml(q);
+    h += `</section>`;
+    return h;
+  }
+
+  function materialCardHtml(m) {
+    return `<div class="material-card"><div class="material-title">${esc(m.title || "材料")}</div><div class="material-content">${m.content || ""}</div></div>`;
+  }
+
+  // PC：整卷纵向铺开；带材料的题用「左材料 + 右题目（滚动）」两栏（类粉笔）
   function renderAll() {
     let html = "";
     if (submitted) html += summaryHtml();
-    let lastSec = null, lastMat = null;
-
-    questions.forEach((q, i) => {
-      const sec = sectionsById[q.section_id];
+    let lastSec = null;
+    let i = 0;
+    const n = questions.length;
+    while (i < n) {
+      const q = questions[i];
       if (q.section_id !== lastSec) {
-        lastSec = q.section_id; lastMat = null;
+        lastSec = q.section_id;
+        const sec = sectionsById[q.section_id];
         if (sec) html += `<div class="sec-title">${esc(sec.name)}</div>`;
       }
-      if (q.material_id && q.material_id !== lastMat && materialsById[q.material_id]) {
-        const m = materialsById[q.material_id];
-        html += `<div class="material-card"><div class="material-title">${esc(m.title || "材料")}</div><div class="material-content">${m.content || ""}</div></div>`;
+      const mid = q.material_id;
+      if (mid && materialsById[mid]) {
+        // 连续共享同一材料的题目归为一组 → 左材料右题目
+        let j = i;
+        while (j < n && questions[j].material_id === mid && questions[j].section_id === q.section_id) j++;
+        html += `<div class="mat-split">`;
+        html += `<aside class="mat-side">${materialCardHtml(materialsById[mid])}</aside>`;
+        html += `<div class="q-side">`;
+        for (let k = i; k < j; k++) html += qBlockHtml(questions[k], k);
+        html += `</div></div>`;
+        i = j;
+      } else {
+        html += qBlockHtml(q, i);
+        i++;
       }
-      lastMat = q.material_id || null;
-
-      html += `<section class="q-block" id="q-${i}">`;
-      html += qHead(i);
-      html += `<div class="q-stem">${q.stem || ""}</div>`;
-      html += optsHtml(q, i);
-      if (submitted) html += analysisHtml(q);
-      html += `</section>`;
-    });
+    }
 
     mainEl.innerHTML = html;
     if (submitted) {

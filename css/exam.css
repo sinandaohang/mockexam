@@ -94,13 +94,31 @@
   #btn-sheet { flex: 0 0 auto; padding: 11px 32px; }
 }
 
-/* PC 整卷：全部题目纵向铺开 */
-.q-block { margin-bottom: 26px; }
+/* PC 整卷：全部题目纵向铺开；带材料题左材料右题目 */
+.q-block { margin-bottom: 26px; scroll-margin-top: 66px; }
 .sec-title {
   font-weight: 700; font-size: 15px; color: var(--brand);
   margin: 22px 0 12px; padding-left: 2px;
 }
 .sec-title:first-child { margin-top: 4px; }
+
+@media (min-width: 760px) {
+  .exam-main { max-width: 1000px; }
+  /* 无材料题限制阅读宽度，与标题、材料题共用同一左边线 */
+  .summary, .q-block { max-width: 720px; margin-left: 0; margin-right: auto; }
+
+  /* 材料题：左材料（吸顶、可独立滚动）+ 右题目（随页滚动） */
+  .mat-split { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 26px; }
+  .mat-side {
+    position: sticky; top: 66px; align-self: flex-start;
+    flex: 0 0 42%; max-width: 42%;
+  }
+  .mat-side .material-card { margin-bottom: 0; max-height: calc(100vh - 140px); overflow: auto; }
+  .mat-side .material-content { max-height: none; overflow: visible; }
+  .q-side { flex: 1 1 0; min-width: 0; }
+  .q-side .q-block { max-width: none; margin-left: 0; margin-right: 0; }
+  .q-side .q-block:last-child { margin-bottom: 0; }
+}
 
 /* 遮罩 / 答题卡 */
 .mask { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 30; }
