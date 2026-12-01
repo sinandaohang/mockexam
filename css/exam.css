@@ -117,6 +117,7 @@
   .mat-side, .q-side {
     height: 100%; min-height: 0;
     overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain; /* 滚到栏顶/栏末后不再带动整页 */
   }
   .mat-side { flex: 0 0 50%; max-width: 50%; }
   .q-side { flex: 1 1 0; min-width: 0; }
