@@ -103,15 +103,16 @@
 .sec-title:first-child { margin-top: 4px; }
 
 @media (min-width: 760px) {
-  .exam-main { max-width: 1000px; }
-  /* 无材料题限制阅读宽度，与标题、材料题共用同一左边线 */
-  .summary, .q-block { max-width: 720px; margin-left: 0; margin-right: auto; }
+  .exam-main { max-width: 1360px; }
+  /* 无材料题：居中阅读列 */
+  .summary, .q-block { max-width: 860px; margin-left: auto; margin-right: auto; }
+  .sec-title { text-align: center; }
 
-  /* 材料题：左材料（吸顶、可独立滚动）+ 右题目（随页滚动） */
-  .mat-split { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 26px; }
+  /* 材料题：左材料（加宽、吸顶、可独立滚动）+ 右题目（随页滚动） */
+  .mat-split { display: flex; gap: 22px; align-items: flex-start; margin-bottom: 26px; }
   .mat-side {
     position: sticky; top: 66px; align-self: flex-start;
-    flex: 0 0 42%; max-width: 42%;
+    flex: 0 0 50%; max-width: 50%;
   }
   .mat-side .material-card { margin-bottom: 0; max-height: calc(100vh - 140px); overflow: auto; }
   .mat-side .material-content { max-height: none; overflow: visible; }
