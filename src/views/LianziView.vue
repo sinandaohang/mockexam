@@ -46,6 +46,10 @@ const FONTS = [
   { key: "qiuhong", label: "秋鸿楷", family: '"LianziQiuhong", "KaiTi", serif' },
   { key: "xingkai", label: "夏行楷", family: '"LianziXingKai", "KaiTi", cursive' },
   { key: "xingshu", label: "志莽行书", family: '"LianziXingShu", cursive' },
+  { key: "shoushu", label: "手书体", family: '"LianziShoushu", cursive' },
+  { key: "muyaoSoft", label: "沐瑶软笔", family: '"LianziMuyaoSoft", cursive' },
+  { key: "muyaoFree", label: "沐瑶随心", family: '"LianziMuyaoFree", cursive' },
+  { key: "foxi", label: "佛系体", family: '"LianziFoxi", cursive' },
 ];
 
 const COLS = 25; // 固定每行 25 字

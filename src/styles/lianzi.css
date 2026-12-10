@@ -34,6 +34,26 @@
   src: url("../assets/fonts/qiuhongkai.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "LianziShoushu";
+  src: url("../assets/fonts/shoushu.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LianziMuyaoSoft";
+  src: url("../assets/fonts/muyaoSoft.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LianziMuyaoFree";
+  src: url("../assets/fonts/muyaoFree.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LianziFoxi";
+  src: url("../assets/fonts/foxi.woff2") format("woff2");
+  font-display: swap;
+}
 
 /* ---------- 练字：页面 ---------- */
 .lianzi-main { align-items: flex-start; }

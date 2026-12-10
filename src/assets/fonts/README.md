@@ -12,5 +12,9 @@
 | `qiuhongkai.woff2`    | 演示秋鸿楷   | 楷书 | `assets/font/中文/其他字体/演示秋鸿楷.ttf` |
 | `xingkai.woff2`       | 演示夏行楷   | 行楷 | `assets/font/中文/其他字体/演示夏行楷.ttf` |
 | `xingshu.woff2`       | 钟齐志莽行书 | 行书 | `assets/font/中文/其他字体/钟齐志莽行书.ttf` |
+| `shoushu.woff2`       | 手书体       | 手写连笔 | `assets/font/中文/其他字体/手书体.ttf` |
+| `muyaoSoft.woff2`     | 沐瑶软笔手写体 | 手写连笔 | `assets/font/中文/沐瑶字体系列/沐瑶软笔手写体.ttf` |
+| `muyaoFree.woff2`     | 沐瑶随心手写体 | 手写连笔 | `assets/font/中文/沐瑶字体系列/沐瑶随心手写体.ttf` |
+| `foxi.woff2`          | 演示佛系体   | 洒脱手写 | `assets/font/中文/其他字体/演示佛系体.ttf` |
 
 请以原仓库的授权说明为准：https://github.com/wordshub/free-font
