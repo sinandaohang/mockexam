@@ -237,3 +237,34 @@ input:focus {
   color: var(--brand);
 }
 .loading, .empty { color: var(--muted); font-size: 14px; padding: 28px; text-align: center; }
+
+/* ---------- 首页模块入口 ---------- */
+.back-link { color: var(--text); text-decoration: none; font-size: 22px; margin-right: 6px; line-height: 1; }
+.module-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .module-list { grid-template-columns: 1fr 1fr; } }
+.module-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow .15s, border-color .15s, transform .1s;
+}
+.module-card:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(31,111,235,.12); transform: translateY(-1px); }
+.module-icon {
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: #eef4ff;
+  color: var(--brand);
+  display: flex; align-items: center; justify-content: center;
+}
+.module-icon svg { width: 26px; height: 26px; }
+.module-body { flex: 1; min-width: 0; }
+.module-name { font-size: 18px; font-weight: 600; }
+.module-desc { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.module-arrow { color: var(--muted); font-size: 22px; }

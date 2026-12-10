@@ -3,3 +3,8 @@ scripts/.env
 scripts/.cache/
 __pycache__/
 *.pyc
+
+# Node / Vite
+node_modules/
+dist/
+.DS_Store
