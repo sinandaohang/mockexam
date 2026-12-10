@@ -5,6 +5,7 @@ import router from "./router";
 import { useAuthStore } from "./stores/auth";
 import "./styles/style.css";
 import "./styles/exam.css";
+import "./styles/lianzi.css";
 
 const app = createApp(App);
 app.use(createPinia());

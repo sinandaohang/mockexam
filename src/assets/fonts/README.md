@@ -1,0 +1,12 @@
+# 练字字体来源
+
+以下字体来自 [wordshub/free-font](https://github.com/wordshub/free-font)（收录免费可商用字体，
+并标注授权出处）。已由 TTF 转为 WOFF2 以减小体积：
+
+| 文件 | 对应字体 | 用途 | 源文件路径 |
+|---|---|---|---|
+| `kaishu.woff2`  | 方正楷体简体 | 楷书 | `assets/font/中文/方正字体系列/方正楷体简体.ttf` |
+| `xingkai.woff2` | 演示夏行楷   | 行楷 | `assets/font/中文/其他字体/演示夏行楷.ttf` |
+| `xingshu.woff2` | 钟齐志莽行书 | 行书 | `assets/font/中文/其他字体/钟齐志莽行书.ttf` |
+
+请以原仓库的授权说明为准：https://github.com/wordshub/free-font

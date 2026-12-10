@@ -1,0 +1,80 @@
+/* ---------- 练字：字体 ---------- */
+@font-face {
+  font-family: "LianziKai";
+  src: url("../assets/fonts/kaishu.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LianziXingKai";
+  src: url("../assets/fonts/xingkai.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LianziXingShu";
+  src: url("../assets/fonts/xingshu.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* ---------- 练字：页面 ---------- */
+.lianzi-main { align-items: flex-start; }
+.lianzi-wrap { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+.lianzi-toolbar {
+  display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end;
+  margin-bottom: 14px;
+}
+.lianzi-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.lianzi-field select {
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px;
+  font-size: 15px; background: #fff; color: var(--text); outline: none;
+}
+.lianzi-field select:focus { border-color: var(--brand); }
+
+.lianzi-input {
+  width: 100%; min-height: 110px; resize: vertical;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+  font-size: 15px; line-height: 1.7; font-family: inherit; color: var(--text);
+  outline: none; margin-bottom: 16px; background: #fff;
+}
+.lianzi-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(31,111,235,.12); }
+
+/* 答卷纸 */
+.sheet-paper {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.06);
+  padding: 22px 22px 18px;
+  overflow-x: auto;
+}
+.sheet-title {
+  text-align: center; font-weight: 700; font-size: 18px;
+  letter-spacing: 4px; color: #222; margin-bottom: 6px;
+}
+.sheet-sub { text-align: center; font-size: 12px; color: #888; margin-bottom: 18px; }
+.sheet-info {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  font-size: 13px; color: #555; margin-bottom: 14px;
+}
+.sheet-info span { display: inline-flex; align-items: center; gap: 4px; }
+.sheet-info i { display: inline-block; width: 96px; border-bottom: 1px solid #999; height: 1em; }
+
+.sheet-grid {
+  --cell: 34px;
+  display: flex; flex-direction: column;
+  width: max-content; margin: 0 auto; color: #222;
+}
+.sheet-row { display: grid; grid-template-columns: repeat(var(--cols, 20), var(--cell)); }
+.sheet-cell {
+  width: var(--cell); height: var(--cell);
+  display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid #d7dbe0; border-bottom: 1px solid #d7dbe0;
+  font-size: calc(var(--cell) * 0.8); line-height: 1; overflow: hidden; user-select: none;
+}
+.sheet-row:first-child .sheet-cell { border-top: 1px solid #d7dbe0; }
+.sheet-row .sheet-cell:first-child { border-left: 1px solid #d7dbe0; }
+
+.sheet-foot { display: flex; justify-content: flex-end; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+@media (min-width: 760px) { .sheet-grid { --cell: 38px; } }
