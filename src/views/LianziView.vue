@@ -6,19 +6,15 @@
 
   <main class="wrap lianzi-main">
     <section class="lianzi-wrap">
-      <div class="lianzi-toolbar">
-        <label class="lianzi-field">字体
-          <select v-model="fontKey">
-            <option v-for="f in FONTS" :key="f.key" :value="f.key">{{ f.label }}</option>
-          </select>
-        </label>
-        <label class="lianzi-field">每行字数
-          <select v-model.number="columns">
-            <option :value="20">20</option>
-            <option :value="25">25</option>
-            <option :value="30">30</option>
-          </select>
-        </label>
+      <div class="font-switch">
+        <button
+          v-for="f in FONTS"
+          :key="f.key"
+          type="button"
+          class="font-btn"
+          :class="{ active: fontKey === f.key }"
+          @click="fontKey = f.key"
+        >{{ f.label }}</button>
       </div>
 
       <textarea
@@ -28,19 +24,11 @@
       ></textarea>
 
       <div class="sheet-paper">
-        <div class="sheet-title">申论答题纸</div>
-        <div class="sheet-sub">请用「{{ currentFont.label }}」作答</div>
-        <div class="sheet-info">
-          <span>姓名：<i></i></span>
-          <span>准考证号：<i></i></span>
-        </div>
-
-        <div class="sheet-grid" :style="{ '--cols': columns, fontFamily: currentFont.family }">
+        <div class="sheet-grid" :style="{ '--cols': COLS, fontFamily: currentFont.family }">
           <div v-for="(row, ri) in rows" :key="ri" class="sheet-row">
             <div v-for="(ch, ci) in row" :key="ci" class="sheet-cell">{{ ch }}</div>
           </div>
         </div>
-
         <div class="sheet-foot">共 {{ charCount }} 字</div>
       </div>
     </section>
@@ -51,37 +39,40 @@
 import { computed, ref } from "vue";
 
 const FONTS = [
-  { key: "kaishu", label: "楷书", family: '"LianziKai", "KaiTi", serif' },
-  { key: "xingkai", label: "行楷", family: '"LianziXingKai", "KaiTi", cursive' },
-  { key: "xingshu", label: "行书", family: '"LianziXingShu", cursive' },
+  { key: "kaishu", label: "方正楷体", family: '"LianziKai", "KaiTi", serif' },
+  { key: "jiangxi", label: "江西拙楷", family: '"LianziJiangxi", "KaiTi", serif' },
+  { key: "youran", label: "悠然小楷", family: '"LianziYouran", "KaiTi", serif' },
+  { key: "chunfeng", label: "春风楷", family: '"LianziChunfeng", "KaiTi", serif' },
+  { key: "qiuhong", label: "秋鸿楷", family: '"LianziQiuhong", "KaiTi", serif' },
+  { key: "xingkai", label: "夏行楷", family: '"LianziXingKai", "KaiTi", cursive' },
+  { key: "xingshu", label: "志莽行书", family: '"LianziXingShu", cursive' },
 ];
 
+const COLS = 25; // 固定每行 25 字
 const MIN_ROWS = 10;
 
 const fontKey = ref("kaishu");
-const columns = ref(20);
 const text = ref("");
 
 const currentFont = computed(() => FONTS.find((f) => f.key === fontKey.value) || FONTS[0]);
 
-// 把文字排成「每行 columns 个格子」，回车强制换行，不足补齐空格
+// 把文字排成「每行 COLS 个格子」，回车强制换行，不足补齐空格
 const rows = computed(() => {
-  const cols = columns.value;
   const out = [];
   const paras = String(text.value || "").split("\n");
   for (const p of paras) {
     const chars = Array.from(p);
     if (chars.length === 0) {
-      out.push(new Array(cols).fill(""));
+      out.push(new Array(COLS).fill(""));
       continue;
     }
-    for (let i = 0; i < chars.length; i += cols) {
-      const chunk = chars.slice(i, i + cols);
-      while (chunk.length < cols) chunk.push("");
+    for (let i = 0; i < chars.length; i += COLS) {
+      const chunk = chars.slice(i, i + COLS);
+      while (chunk.length < COLS) chunk.push("");
       out.push(chunk);
     }
   }
-  while (out.length < MIN_ROWS) out.push(new Array(cols).fill(""));
+  while (out.length < MIN_ROWS) out.push(new Array(COLS).fill(""));
   return out;
 });
 
