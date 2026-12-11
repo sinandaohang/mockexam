@@ -33,7 +33,7 @@ CSV_PATH = os.path.join(RESEARCH, "政治理论题库_去重98题.csv")
 
 KQ_SOURCE_ID = "kqfx-zzll-gk-std"
 PAPER_TITLE = "国考行测 · 政治理论题库（2022—2027）"
-URL_RE = re.compile(r"https?://[^\s|)>\]]+")
+URL_RE = re.compile(r"https?://[^\s；;，、。|)>\]]+")
 
 
 def load_env():
@@ -83,6 +83,29 @@ def rest_upsert(table, rows, on_conflict, retries=3):
     raise RuntimeError(f"{table} upsert 重试失败: {last}")
 
 
+def rest_delete(table, filt, retries=3):
+    """按过滤条件删除（service_role 绕过 RLS）。"""
+    import time
+    url = f"{URL}/rest/v1/{table}?{filt}"
+    headers = {**AUTH, "Prefer": "return=minimal"}
+    last = ""
+    for i in range(retries):
+        req = urllib.request.Request(url, headers=headers, method="DELETE")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            last = f"{e.code} {e.read().decode('utf-8', 'replace')[:200]}"
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(1.5 * (i + 1))
+                continue
+            raise RuntimeError(f"{table} delete 失败: {last}")
+        except Exception as e:  # noqa
+            last = str(e)
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"{table} delete 重试失败: {last}")
+
+
 def esc_paras(text):
     """纯文本 → 每个换行一段 <p>…</p>（转义 HTML）。"""
     parts = [html.escape(x.strip()) for x in (text or "").split("\n") if x.strip()]
@@ -90,7 +113,7 @@ def esc_paras(text):
 
 
 def parse_ledgers():
-    """返回 {id: {title, org, url}}，ID 形如 2025-01。"""
+    """返回 {id: {title, org, urls}}，ID 形如 2025-01；urls 为该题的全部出处链接。"""
     src = {}
     for fp in sorted(glob.glob(os.path.join(RESEARCH, "出处台账_20*.md"))):
         for line in open(fp, encoding="utf-8"):
@@ -103,13 +126,22 @@ def parse_ledgers():
             qid = cells[0]
             if not re.fullmatch(r"20\d\d-\d{2}", qid):
                 continue
-            m = URL_RE.search(cells[5])
+            urls = URL_RE.findall(cells[5])
             src[qid] = {
                 "title": cells[1],
                 "org": cells[2],
-                "url": m.group(0) if m else "",
+                "urls": urls,
             }
     return src
+
+
+def mat_key(title, urls):
+    return (title, tuple(urls))
+
+
+def mat_id(title, urls):
+    """材料稳定 ID：title + 全部 URL。"""
+    return "src-" + hashlib.sha1(f"{title}|{'|'.join(urls)}".encode()).hexdigest()[:16]
 
 
 def build():
@@ -129,27 +161,30 @@ def build():
     mapped.sort(key=lambda x: x[0])
     letter = {"A": 0, "B": 1, "C": 2, "D": 3}
 
-    # 材料（出处）去重：key=(title,url)
+    # 材料（出处）去重：key=(title, urls)；content 存 URL 的 JSON 数组（可能多条）
     materials = {}
     for qid, r in mapped:
         s = src.get(qid, {})
         title = s.get("title", "").strip()
-        url = s.get("url", "").strip()
-        if not title and not url:
+        urls = [u for u in s.get("urls", []) if u]
+        if not title and not urls:
             title = "出处未收录"
-        key = (title, url)
+        key = mat_key(title, urls)
         if key not in materials:
-            smid = "src-" + hashlib.sha1(f"{title}|{url}".encode()).hexdigest()[:16]
-            materials[key] = {"source_material_id": smid, "title": title, "content": url}
+            materials[key] = {
+                "source_material_id": mat_id(title, urls),
+                "title": title,
+                "content": json.dumps(urls, ensure_ascii=False),
+            }
 
     questions = []
     for no, (qid, r) in enumerate(mapped, start=1):
         s = src.get(qid, {})
         title = s.get("title", "").strip()
-        url = s.get("url", "").strip()
-        if not title and not url:
+        urls = [u for u in s.get("urls", []) if u]
+        if not title and not urls:
             title = "出处未收录"
-        smid = materials[(title, url)]["source_material_id"]
+        smid = materials[mat_key(title, urls)]["source_material_id"]
         ans = (r["正确答案"] or "").strip().upper()
         rate = r["正确率(%)"].strip()
         questions.append({
@@ -170,6 +205,7 @@ def build():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reset", action="store_true", help="先删除该虚拟试卷下的旧题目/材料再导入")
     args = ap.parse_args()
 
     if not URL or not KEY:
@@ -199,6 +235,11 @@ def main():
     }], "source_paper_id")
     pid = paper["id"]
     print("试卷 id:", pid)
+
+    if args.reset:
+        rest_delete("questions", f"paper_id=eq.{pid}")
+        rest_delete("materials", f"paper_id=eq.{pid}")
+        print("已清空旧题目/材料")
 
     # 2) 材料
     mat_rows = [{"paper_id": pid, **m} for m in materials.values()]

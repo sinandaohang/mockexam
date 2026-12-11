@@ -160,6 +160,9 @@
 .kq-q-opt-text p { margin: 0; }
 .kq-q-src { margin-top: 12px; padding-left: 2px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .kq-q-src-label { color: var(--muted); }
+.kq-q-src-title { color: var(--text); margin-right: 6px; }
+.kq-q-src-link { margin-right: 8px; }
+.kq-q-src-link:last-child { margin-right: 0; }
 .kq-q-src a { color: var(--brand); text-decoration: none; word-break: break-all; }
 .kq-q-src a:hover { text-decoration: underline; }
 

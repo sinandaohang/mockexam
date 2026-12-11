@@ -115,12 +115,28 @@
               </ul>
               <div class="kq-q-src">
                 <span class="kq-q-src-label">材料出处：</span>
-                <template v-if="q.material && q.material.content">
-                  <a :href="q.material.content" target="_blank" rel="noopener noreferrer">
-                    {{ q.material.title || q.material.content }}
-                  </a>
+                <template v-if="q.material">
+                  <a
+                    v-if="q.material.urls.length === 1"
+                    :href="q.material.urls[0]"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ q.material.title || q.material.urls[0] }}</a>
+                  <span v-else-if="q.material.urls.length > 1" class="kq-q-src-multi">
+                    <span class="kq-q-src-title">{{ q.material.title }}</span>
+                    <a
+                      v-for="(u, ui) in q.material.urls"
+                      :key="ui"
+                      class="kq-q-src-link"
+                      :href="u"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :title="u"
+                    >链接{{ ui + 1 }}</a>
+                  </span>
+                  <span v-else>{{ q.material.title }}</span>
                 </template>
-                <span v-else>{{ q.material ? q.material.title : "—" }}</span>
+                <span v-else>—</span>
               </div>
             </article>
           </div>
@@ -296,6 +312,18 @@ function questionCacheKey() {
   return `${subjectKey.value}|${regionKey.value}|${year.value}`;
 }
 
+// 出处链接：materials.content 存 URL 的 JSON 数组（兼容旧的纯 URL 字符串）
+function parseMaterialUrls(content) {
+  if (!content) return [];
+  try {
+    const arr = JSON.parse(content);
+    if (Array.isArray(arr)) return arr.filter(Boolean);
+  } catch (e) {
+    /* 旧格式：单条 URL */
+  }
+  return [content];
+}
+
 async function fetchKqQuestions() {
   const cacheKey = questionCacheKey();
   const cached = qCache.get(cacheKey);
@@ -328,7 +356,12 @@ async function fetchKqQuestions() {
     }
     const { data, error } = await query;
     if (error) throw error;
-    const list = data || [];
+    const list = (data || []).map((q) => {
+      if (q.material) {
+        q.material = { ...q.material, urls: parseMaterialUrls(q.material.content) };
+      }
+      return q;
+    });
     qCache.set(cacheKey, list);
     questions.value = list;
   } catch (e) {
