@@ -206,8 +206,8 @@
           </div>
         </section>
 
-        <!-- 知识地图（板块/维度 × 年份） -->
-        <KnowledgeMap />
+        <!-- 知识地图（板块/维度 × 年份；仅汇总视图显示） -->
+        <KnowledgeMap v-if="year === '汇总'" />
 
         <!-- 命题规律（仅汇总视图显示） -->
         <section v-if="year === '汇总'" class="kq-card">
