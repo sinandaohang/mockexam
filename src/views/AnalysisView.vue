@@ -210,6 +210,36 @@
             </div>
           </div>
         </section>
+
+        <!-- 命题规律（按年） -->
+        <section class="kq-card">
+          <h3 class="kq-card-title">命题规律（按年）</h3>
+          <ul class="kq-rule-trend">
+            <li v-for="(t, i) in TREND_RULES" :key="i">{{ t }}</li>
+          </ul>
+          <div class="kq-rule-list">
+            <div v-for="row in ruleRows" :key="row.year" class="kq-rule-row">
+              <div class="kq-rule-year">
+                <strong>{{ row.year }}</strong>
+                <span>{{ row.total }} 题</span>
+              </div>
+              <div>
+                <div class="kq-rule-chips">
+                  <span v-for="s in row.sectors" :key="s.name" class="kq-rule-chip">
+                    <i :style="{ background: sectorColor(s.name) }"></i>{{ s.name }} {{ s.count }}
+                  </span>
+                </div>
+                <p class="kq-rule-carrier">
+                  主力载体：<template v-for="(c, ci) in row.carriers" :key="c.name"
+                    ><b>{{ c.name }} {{ c.count }}</b
+                    ><span v-if="ci < row.carriers.length - 1">、</span></template
+                  >
+                </p>
+                <p class="kq-rule-focus">{{ row.focus }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </template>
     </section>
   </main>
@@ -302,6 +332,40 @@ const trend = computed(() => {
       total: st.total,
       segments: r.sectors.map((s) => ({ name: s, count: st.sector[s] || 0, color: sectorColor(s) })),
     };
+  });
+});
+
+// 命题规律（按年）：逐年重心（编辑整理）+ 跨年主线
+const YEAR_FOCUS = {
+  2022: "「党史＋时政」过渡年：建党百年经验、新民主主义革命、党指挥枪、脱贫攻坚与十四五规划，理论性偏弱。",
+  2023: "确立「新思想为主体」：围绕二十大报告（中国式现代化、两步走、全过程人民民主、共同富裕），政策文件题密集。",
+  2024: "新思想近乎垄断：出现「两个结合」、人民至上、文明创新性等理论命题；经济＋生态＋党建并举，首现案例材料题。",
+  2025: "题量定型、首次系统考马原（唯物史观/辩证法/政治经济学/认识论）；经济高密度；答案 A/B/C/D 各 5 题。",
+  2026: "理论化加深：六个必须坚持、战略思维、问题导向＝矛盾；「强国系列」＋城市/安全/人口/规划；抗战 80 周年。",
+  2027: "前瞻＋案例化：十五五规划、未来产业/新质生产力、基础研究、全球安全倡议；案例材料与纯理论明显增多。",
+};
+const TREND_RULES = [
+  "三次转型：2022「党史＋时政」→ 2023–2024「新思想独大」→ 2025 起定型「新思想＋马原」双板块、稳定 20 题。",
+  "载体规律：重要讲话为主力（约 54%），政策文件次之；近两年纯理论、案例材料上升，由「文件记忆」转向「原理理解＋材料分析」。",
+  "答案均衡：2025 年起严格 A/B/C/D 各 5 题，反猜题、更均衡。",
+  "主题迁移：经济恒为第一，社会建设走高（就业/健康/教育/人口/应急）；文化—教育—科技「强国」系列在 2026–2027 集中出现。",
+  "原理加深：马原 2025 进入并逐年稳定，2027 偏辩证法与认识论；干扰项常「偷换主体/概念」或「另引他文原句」。",
+];
+
+const ruleRows = computed(() => {
+  const r = region.value;
+  if (!r) return [];
+  return r.years.map((y) => {
+    const st = r.perYear[y];
+    const sectors = r.sectors
+      .map((name) => ({ name, count: st.sector[name] || 0 }))
+      .filter((x) => x.count > 0);
+    const carriers = r.carriers
+      .map((name) => ({ name, count: st.carrier[name] || 0 }))
+      .filter((x) => x.count > 0)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 3);
+    return { year: y, total: st.total, sectors, carriers, focus: YEAR_FOCUS[y] || "" };
   });
 });
 

@@ -251,7 +251,69 @@
   white-space: nowrap;
 }
 
+/* 命题规律（按年） */
+.kq-rule-trend {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  list-style: none;
+  background: #f6f9ff;
+  border: 1px solid #e3ecfb;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kq-rule-trend li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.kq-rule-trend li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.kq-rule-list { display: flex; flex-direction: column; }
+.kq-rule-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #eef1f5;
+}
+.kq-rule-row:first-child { border-top: 0; padding-top: 4px; }
+.kq-rule-year { display: flex; flex-direction: column; gap: 2px; }
+.kq-rule-year strong { font-size: 18px; color: var(--brand); line-height: 1.2; }
+.kq-rule-year span { font-size: 12px; color: var(--muted); }
+.kq-rule-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+.kq-rule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--text);
+  background: #f1f3f5;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.kq-rule-chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.kq-rule-carrier { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.kq-rule-carrier b { color: var(--text); font-weight: 600; }
+.kq-rule-focus { margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--text); }
+
 @media (min-width: 720px) {
   .kq-choice-list { grid-template-columns: 1fr 1fr; }
   .kq-bar-row { grid-template-columns: 88px 1fr 108px; }
+}
+
+@media (max-width: 560px) {
+  .kq-rule-row { grid-template-columns: 1fr; gap: 6px; }
+  .kq-rule-year { flex-direction: row; align-items: baseline; gap: 8px; }
 }
