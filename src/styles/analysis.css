@@ -179,6 +179,27 @@
   background: var(--seal-tint);
   border-radius: 2px;
 }
+.kq-q-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--indigo);
+  border-radius: var(--r);
+}
+.kq-q-note-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--indigo);
+}
+.kq-q-note-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
 
 /* ---------- 卡片 ---------- */
 .kq-card {

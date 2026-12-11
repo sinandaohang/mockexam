@@ -142,6 +142,13 @@
                   <span v-if="si < grp.items.length - 1" class="kq-q-src-sep">；</span>
                 </template>
               </div>
+              <div v-if="TEXTBOOK_NOTES[q.source_question_id]" class="kq-q-note">
+                <span class="kq-q-note-label">
+                  教材要点 · 《马克思主义基本原理》2023 版 ·
+                  {{ TEXTBOOK_NOTES[q.source_question_id].chapter }}
+                </span>
+                <p class="kq-q-note-text">{{ TEXTBOOK_NOTES[q.source_question_id].text }}</p>
+              </div>
             </article>
           </div>
         </section>
@@ -246,6 +253,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { SUBJECTS, SECTOR_COLORS } from "../data/kqfx";
+import { TEXTBOOK_NOTES } from "../data/kqfx-textbook-notes";
 import { supabase } from "../lib/supabase";
 import Masthead from "../components/Masthead.vue";
 import KnowledgeMap from "../components/KnowledgeMap.vue";
