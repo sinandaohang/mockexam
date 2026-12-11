@@ -6,6 +6,7 @@ import { useAuthStore } from "./stores/auth";
 import "./styles/style.css";
 import "./styles/exam.css";
 import "./styles/lianzi.css";
+import "./styles/analysis.css";
 
 const app = createApp(App);
 app.use(createPinia());

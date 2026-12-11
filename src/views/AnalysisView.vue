@@ -1,0 +1,261 @@
+<template>
+  <header class="topbar">
+    <router-link to="/" class="back-link" title="返回">‹</router-link>
+    <span class="brand">考情分析</span>
+  </header>
+
+  <main class="wrap kq-main">
+    <section class="kq-wrap">
+      <!-- 步骤一：选择科目 -->
+      <template v-if="!subjectKey">
+        <header class="app-head">
+          <div class="app-heading">
+            <h2 class="app-h2">选择科目</h2>
+            <p class="app-sub">查看各科目的题型分布与年度趋势</p>
+          </div>
+        </header>
+        <div class="kq-choice-list">
+          <button
+            v-for="s in subjects"
+            :key="s.key"
+            type="button"
+            class="kq-choice"
+            @click="selectSubject(s)"
+          >
+            <span class="kq-choice-name">{{ s.name }}</span>
+            <span class="kq-choice-desc">{{ s.desc }}</span>
+            <span class="kq-choice-arrow">›</span>
+          </button>
+        </div>
+      </template>
+
+      <!-- 步骤二：选择试卷类别 -->
+      <template v-else-if="!regionKey">
+        <nav class="kq-crumb">
+          <button type="button" class="kq-crumb-link" @click="backToSubjects">科目</button>
+          <span class="kq-crumb-sep">›</span>
+          <span class="kq-crumb-cur">{{ subject.name }}</span>
+        </nav>
+        <header class="app-head">
+          <div class="app-heading">
+            <h2 class="app-h2">选择试卷类别</h2>
+            <p class="app-sub">当前支持：{{ subject.name }}</p>
+          </div>
+        </header>
+        <div class="kq-choice-list">
+          <button
+            v-for="r in subject.regions"
+            :key="r.key"
+            type="button"
+            class="kq-choice"
+            @click="selectRegion(r)"
+          >
+            <span class="kq-choice-name">{{ r.name }}</span>
+            <span class="kq-choice-desc">{{ r.note }}</span>
+            <span class="kq-choice-arrow">›</span>
+          </button>
+        </div>
+      </template>
+
+      <!-- 步骤三：分布报告 -->
+      <template v-else>
+        <nav class="kq-crumb">
+          <button type="button" class="kq-crumb-link" @click="backToSubjects">科目</button>
+          <span class="kq-crumb-sep">›</span>
+          <button type="button" class="kq-crumb-link" @click="backToRegions">{{ subject.name }}</button>
+          <span class="kq-crumb-sep">›</span>
+          <span class="kq-crumb-cur">{{ region.name }}</span>
+        </nav>
+
+        <header class="app-head">
+          <div class="app-heading">
+            <h2 class="app-h2">{{ subject.name }} · {{ region.name }}</h2>
+            <p class="app-sub">{{ region.note }}</p>
+          </div>
+        </header>
+
+        <!-- 年份切换 -->
+        <div class="kq-years">
+          <button
+            v-for="y in yearOptions"
+            :key="y"
+            type="button"
+            class="kq-year"
+            :class="{ active: year === y }"
+            @click="year = y"
+          >
+            {{ y === "汇总" ? "汇总" : y + " 年" }}
+          </button>
+        </div>
+
+        <div class="kq-summary">
+          共 <strong>{{ activeStats.total }}</strong> 题
+          <span class="kq-summary-sub">{{ year === "汇总" ? "2022—2027 汇总" : year + " 年" }}</span>
+        </div>
+
+        <!-- 知识板块分布 -->
+        <section class="kq-card">
+          <h3 class="kq-card-title">知识板块分布</h3>
+          <div class="kq-bars">
+            <div v-for="row in sectorRows" :key="row.name" class="kq-bar-row">
+              <span class="kq-bar-label">{{ row.name }}</span>
+              <span class="kq-bar-track">
+                <span
+                  class="kq-bar-fill"
+                  :style="{ width: Math.max(row.pct, 1.5) + '%', background: sectorColor(row.name) }"
+                ></span>
+              </span>
+              <span class="kq-bar-val">{{ row.count }} 题<em>{{ fmtPct(row.count, activeStats.total) }}</em></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 命题载体分布 -->
+        <section class="kq-card">
+          <h3 class="kq-card-title">命题载体分布</h3>
+          <div v-if="!carrierRows.length" class="kq-empty">该年无数据</div>
+          <div v-else class="kq-bars">
+            <div v-for="row in carrierRows" :key="row.name" class="kq-bar-row">
+              <span class="kq-bar-label">{{ row.name }}</span>
+              <span class="kq-bar-track">
+                <span
+                  class="kq-bar-fill"
+                  :style="{ width: Math.max(row.pct, 1.5) + '%', background: carrierColor(row.name) }"
+                ></span>
+              </span>
+              <span class="kq-bar-val">{{ row.count }} 题<em>{{ fmtPct(row.count, activeStats.total) }}</em></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 年度趋势 -->
+        <section class="kq-card">
+          <h3 class="kq-card-title">知识板块 · 年度趋势</h3>
+          <div class="kq-legend">
+            <span v-for="s in region.sectors" :key="s" class="kq-legend-item">
+              <i :style="{ background: sectorColor(s) }"></i>{{ s }}
+            </span>
+          </div>
+          <div class="kq-chart">
+            <div v-for="col in trend" :key="col.year" class="kq-col">
+              <div class="kq-col-total">{{ col.total }}</div>
+              <div class="kq-col-stack" :style="{ height: stackHeight(col.total) }">
+                <span
+                  v-for="seg in col.segments.filter((x) => x.count > 0)"
+                  :key="seg.name"
+                  class="kq-col-seg"
+                  :style="{ flexGrow: seg.count, background: seg.color }"
+                  :title="seg.name + ' ' + seg.count + ' 题'"
+                ></span>
+              </div>
+              <div class="kq-col-year">{{ col.year }}</div>
+            </div>
+          </div>
+        </section>
+      </template>
+    </section>
+  </main>
+</template>
+
+<script setup>
+import { computed, ref } from "vue";
+import { SUBJECTS, SECTOR_COLORS } from "../data/kqfx";
+
+const subjects = SUBJECTS;
+const subjectKey = ref("");
+const regionKey = ref("");
+const year = ref("汇总");
+
+const subject = computed(() => subjects.find((s) => s.key === subjectKey.value) || null);
+const region = computed(
+  () => subject.value?.regions.find((r) => r.key === regionKey.value) || null
+);
+const yearOptions = computed(() => ["汇总", ...(region.value?.years || [])]);
+
+const activeStats = computed(() => {
+  if (!region.value) return null;
+  return year.value === "汇总" ? region.value.aggregate : region.value.perYear[year.value];
+});
+
+function sectorColor(name) {
+  return SECTOR_COLORS[name] || "#94a3b8";
+}
+const CARRIER_COLORS = {
+  重要讲话: "#1f6feb",
+  重要文件: "#3b82f6",
+  重要报告: "#7c3aed",
+  案例材料: "#0e9f9f",
+  重要会议: "#8b5cf6",
+  纯理论: "#f59e0b",
+  时政载体: "#10b981",
+  周年纪念: "#ef4444",
+  人物事迹: "#6b7280",
+};
+function carrierColor(name) {
+  return CARRIER_COLORS[name] || "#94a3b8";
+}
+
+function fmtPct(count, total) {
+  if (!total) return "0%";
+  return (Math.round((count / total) * 1000) / 10).toFixed(1) + "%";
+}
+
+const sectorRows = computed(() => {
+  const st = activeStats.value;
+  if (!st) return [];
+  return region.value.sectors
+    .map((name) => ({ name, count: st.sector[name] || 0 }))
+    .map((r) => ({ ...r, pct: st.total ? (r.count / st.total) * 100 : 0 }))
+    .sort((a, b) => b.count - a.count);
+});
+
+const carrierRows = computed(() => {
+  const st = activeStats.value;
+  if (!st) return [];
+  return region.value.carriers
+    .map((name) => ({ name, count: st.carrier[name] || 0 }))
+    .filter((r) => r.count > 0)
+    .map((r) => ({ ...r, pct: st.total ? (r.count / st.total) * 100 : 0 }))
+    .sort((a, b) => b.count - a.count);
+});
+
+const maxTotal = computed(() => {
+  if (!region.value) return 1;
+  return Math.max(...region.value.years.map((y) => region.value.perYear[y].total), 1);
+});
+
+const trend = computed(() => {
+  const r = region.value;
+  if (!r) return [];
+  return r.years.map((y) => {
+    const st = r.perYear[y];
+    return {
+      year: y,
+      total: st.total,
+      segments: r.sectors.map((s) => ({ name: s, count: st.sector[s] || 0, color: sectorColor(s) })),
+    };
+  });
+});
+
+function stackHeight(total) {
+  // 柱高按题量缩放（最高柱固定 150px），避免与上下标签挤占高度
+  return (total / maxTotal.value) * 150 + "px";
+}
+
+function selectSubject(s) {
+  subjectKey.value = s.key;
+  regionKey.value = "";
+  year.value = "汇总";
+}
+function selectRegion(r) {
+  regionKey.value = r.key;
+  year.value = "汇总";
+}
+function backToSubjects() {
+  subjectKey.value = "";
+  regionKey.value = "";
+}
+function backToRegions() {
+  regionKey.value = "";
+}
+</script>

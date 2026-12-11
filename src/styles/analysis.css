@@ -1,0 +1,173 @@
+/* ---------- 考情分析 ---------- */
+.kq-main { align-items: flex-start; }
+.kq-wrap { width: 100%; max-width: 880px; margin: 0 auto; }
+
+/* 选择卡片（科目 / 试卷类别） */
+.kq-choice-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.kq-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 44px 18px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: box-shadow .15s, border-color .15s, transform .1s;
+}
+.kq-choice:hover {
+  border-color: var(--brand);
+  box-shadow: 0 8px 24px rgba(31, 111, 235, .12);
+  transform: translateY(-1px);
+}
+.kq-choice-name { font-size: 17px; font-weight: 600; color: var(--text); }
+.kq-choice-desc { font-size: 13px; color: var(--muted); }
+.kq-choice-arrow {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 22px;
+}
+
+/* 面包屑 */
+.kq-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.kq-crumb-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--brand);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+}
+.kq-crumb-link:hover { text-decoration: underline; }
+.kq-crumb-sep { color: #cbd5e1; }
+.kq-crumb-cur { color: var(--text); font-weight: 600; }
+
+/* 年份切换 */
+.kq-years {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #f1f3f5;
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.kq-year {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.kq-year.active {
+  background: #fff;
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+.kq-summary {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.kq-summary strong { color: var(--brand); font-size: 17px; }
+.kq-summary-sub { margin-left: 8px; color: var(--muted); font-size: 13px; }
+
+/* 卡片 */
+.kq-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .03);
+}
+.kq-card-title { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
+.kq-empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+
+/* 横向分布条 */
+.kq-bars { display: flex; flex-direction: column; gap: 12px; }
+.kq-bar-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 100px;
+  align-items: center;
+  gap: 10px;
+}
+.kq-bar-label { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kq-bar-track {
+  height: 14px;
+  background: #eef1f5;
+  border-radius: 999px;
+  overflow: hidden;
+  display: block;
+}
+.kq-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  display: block;
+  transition: width .3s ease;
+}
+.kq-bar-val { font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+.kq-bar-val em { font-style: normal; font-weight: 600; color: var(--text); margin-left: 6px; }
+
+/* 图例 */
+.kq-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 14px; }
+.kq-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.kq-legend-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* 年度趋势堆叠柱 */
+.kq-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 200px;
+  padding-top: 8px;
+}
+.kq-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.kq-col-total { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.kq-col-stack {
+  width: 60%;
+  min-width: 24px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+.kq-col-seg { display: block; width: 100%; min-height: 2px; }
+.kq-col-year {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .kq-choice-list { grid-template-columns: 1fr 1fr; }
+  .kq-bar-row { grid-template-columns: 88px 1fr 108px; }
+}

@@ -6,6 +6,7 @@ const routes = [
   { path: "/papers", name: "papers", component: () => import("../views/PapersView.vue") },
   { path: "/exam/:paperId", name: "exam", component: () => import("../views/ExamView.vue") },
   { path: "/lianzi", name: "lianzi", component: () => import("../views/LianziView.vue") },
+  { path: "/analysis", name: "analysis", component: () => import("../views/AnalysisView.vue") },
   {
     path: "/login",
     name: "login",
