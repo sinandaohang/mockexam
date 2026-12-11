@@ -82,15 +82,49 @@
             type="button"
             class="kq-year"
             :class="{ active: year === y }"
-            @click="year = y"
+            @click="selectYear(y)"
           >
             {{ y === "汇总" ? "汇总" : y + " 年" }}
           </button>
         </div>
 
         <div class="kq-summary">
-          共 <strong>{{ activeStats.total }}</strong> 题
+          <span>共 <strong>{{ activeStats.total }}</strong> 题</span>
+          <button type="button" class="kq-view-btn" @click="toggleQuestions">
+            {{ showQuestions ? "收起题目" : "查看题目" }}
+          </button>
         </div>
+
+        <!-- 题目明细 -->
+        <section v-if="showQuestions" class="kq-card kq-qcard">
+          <h3 class="kq-card-title">题目明细</h3>
+          <div v-if="questionsLoading" class="kq-empty">加载中…</div>
+          <div v-else-if="questionsError" class="kq-empty">加载失败：{{ questionsError }}</div>
+          <div v-else-if="!questions.length" class="kq-empty">暂无题目</div>
+          <div v-else class="kq-qlist">
+            <article v-for="q in questions" :key="q.source_question_id" class="kq-q">
+              <div class="kq-q-head">
+                <span class="kq-q-id">{{ q.source_question_id }}</span>
+              </div>
+              <div class="kq-q-stem" v-html="q.stem"></div>
+              <ul class="kq-q-opts">
+                <li v-for="(opt, i) in q.options" :key="i">
+                  <span class="kq-q-opt-label">{{ "ABCD"[i] }}</span>
+                  <span class="kq-q-opt-text" v-html="opt"></span>
+                </li>
+              </ul>
+              <div class="kq-q-src">
+                <span class="kq-q-src-label">材料出处：</span>
+                <template v-if="q.material && q.material.content">
+                  <a :href="q.material.content" target="_blank" rel="noopener noreferrer">
+                    {{ q.material.title || q.material.content }}
+                  </a>
+                </template>
+                <span v-else>{{ q.material ? q.material.title : "—" }}</span>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <!-- 知识板块分布 -->
         <section class="kq-card">
@@ -159,11 +193,20 @@
 <script setup>
 import { computed, ref } from "vue";
 import { SUBJECTS, SECTOR_COLORS } from "../data/kqfx";
+import { supabase } from "../lib/supabase";
+
+const KQ_SOURCE_ID = "kqfx-zzll-gk-std";
 
 const subjects = SUBJECTS;
 const subjectKey = ref("");
 const regionKey = ref("");
 const year = ref("汇总");
+
+const showQuestions = ref(false);
+const questions = ref([]);
+const questionsLoading = ref(false);
+const questionsError = ref("");
+const kqPaperId = ref("");
 
 const subject = computed(() => subjects.find((s) => s.key === subjectKey.value) || null);
 const region = computed(
@@ -241,20 +284,77 @@ function stackHeight(total) {
   return (total / maxTotal.value) * 150 + "px";
 }
 
+function resetQuestions() {
+  showQuestions.value = false;
+  questions.value = [];
+  questionsError.value = "";
+}
+
+async function fetchKqQuestions() {
+  questionsLoading.value = true;
+  questionsError.value = "";
+  try {
+    if (!kqPaperId.value) {
+      const { data, error } = await supabase
+        .from("papers")
+        .select("id")
+        .eq("source_paper_id", KQ_SOURCE_ID)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("题库尚未配置");
+      kqPaperId.value = data.id;
+    }
+    let query = supabase
+      .from("questions")
+      .select("source_question_id,stem,options,material:materials(title,content)")
+      .eq("paper_id", kqPaperId.value)
+      .order("question_no", { ascending: true });
+    if (year.value !== "汇总") {
+      query = query.like("source_question_id", year.value + "-%");
+    }
+    const { data, error } = await query;
+    if (error) throw error;
+    questions.value = data || [];
+  } catch (e) {
+    questionsError.value = e.message || String(e);
+  } finally {
+    questionsLoading.value = false;
+  }
+}
+
+async function toggleQuestions() {
+  if (showQuestions.value) {
+    showQuestions.value = false;
+    return;
+  }
+  showQuestions.value = true;
+  await fetchKqQuestions();
+}
+
+function selectYear(y) {
+  if (year.value === y) return;
+  year.value = y;
+  if (showQuestions.value) fetchKqQuestions();
+}
+
 function selectSubject(s) {
   subjectKey.value = s.key;
   regionKey.value = "";
   year.value = "汇总";
+  resetQuestions();
 }
 function selectRegion(r) {
   regionKey.value = r.key;
   year.value = "汇总";
+  resetQuestions();
 }
 function backToSubjects() {
   subjectKey.value = "";
   regionKey.value = "";
+  resetQuestions();
 }
 function backToRegions() {
   regionKey.value = "";
+  resetQuestions();
 }
 </script>

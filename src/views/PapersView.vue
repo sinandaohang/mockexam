@@ -58,6 +58,7 @@ onMounted(async () => {
     .from("papers")
     .select("id,source_paper_id,title,year,region,total_questions,duration_minutes")
     .eq("status", "published")
+    .or("category.is.null,category.neq.kqfx")
     .order("source_paper_id", { ascending: false });
   loading.value = false;
   if (err) {
