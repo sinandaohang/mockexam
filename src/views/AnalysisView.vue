@@ -90,7 +90,6 @@
 
         <div class="kq-summary">
           共 <strong>{{ activeStats.total }}</strong> 题
-          <span class="kq-summary-sub">{{ year === "汇总" ? "2022—2027 汇总" : year + " 年" }}</span>
         </div>
 
         <!-- 知识板块分布 -->

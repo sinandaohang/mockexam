@@ -90,7 +90,6 @@
   margin-bottom: 14px;
 }
 .kq-summary strong { color: var(--brand); font-size: 17px; }
-.kq-summary-sub { margin-left: 8px; color: var(--muted); font-size: 13px; }
 
 /* 卡片 */
 .kq-card {
