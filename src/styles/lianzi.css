@@ -97,17 +97,21 @@
 .sheet-grid {
   --cell: 34px;
   --line: #e05252;
+  display: flex; flex-direction: column;
+  gap: 8px;                 /* 行与行之间的白色留白 */
+  width: max-content; margin: 0 auto; color: #222;
+}
+.sheet-row {
   display: grid;
   grid-template-columns: repeat(var(--cols, 25), var(--cell));
-  gap: 1px;                 /* 红线由背景透出，整张纸连续不断 */
+  gap: 1px;                 /* 竖向红线由背景透出，行内连续 */
   background: var(--line);
-  border: 1px solid var(--line);
-  width: max-content; margin: 0 auto; color: #222;
+  border: 1px solid var(--line); /* 每行自带红色外框 */
 }
 .sheet-cell {
   width: var(--cell); height: var(--cell);
   display: flex; align-items: center; justify-content: center;
-  background: #fff;         /* 盖住红线，只在 gap 处留出 */
+  background: #fff;         /* 盖住红线，只在 gap 处留出格线 */
   font-size: calc(var(--cell) * 0.8); line-height: 1; overflow: hidden; user-select: none;
 }
 
