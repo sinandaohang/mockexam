@@ -17,19 +17,6 @@
         >{{ f.label }}</button>
       </div>
 
-      <div class="size-switch">
-        <span class="size-label">字号</span>
-        <input
-          v-model.number="fontSize"
-          type="range"
-          class="size-range"
-          min="14"
-          max="40"
-          step="1"
-        />
-        <span class="size-value">{{ fontSize }}px</span>
-      </div>
-
       <textarea
         v-model="text"
         class="lianzi-input"
@@ -37,7 +24,7 @@
       ></textarea>
 
       <div class="sheet-paper">
-        <div class="sheet-grid" :style="{ '--cols': COLS, '--sheet-font': fontSize + 'px', fontFamily: currentFont.family }">
+        <div class="sheet-grid" :style="{ '--cols': COLS, '--sheet-font': currentFont.size + 'px', fontFamily: currentFont.family }">
           <div v-for="(row, ri) in rows" :key="ri" class="sheet-row">
             <div v-for="(ch, ci) in row" :key="ci" class="sheet-cell">{{ ch }}</div>
             <span v-if="(ri + 1) % 8 === 0" class="row-mark">{{ (ri + 1) * COLS }}字</span>
@@ -50,7 +37,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, ref } from "vue";
 
 const FONTS = [
   { key: "shoushu", label: "手书体", size: 28, family: '"LianziShoushu", cursive' },
@@ -64,14 +51,8 @@ const MIN_ROWS = 10;
 
 const fontKey = ref("shoushu");
 const text = ref("");
-const fontSize = ref(FONTS[0].size); // 字号（px），滑块实时调整
 
 const currentFont = computed(() => FONTS.find((f) => f.key === fontKey.value) || FONTS[0]);
-
-// 切换字体时自动套用该字体的推荐字号
-watch(fontKey, () => {
-  fontSize.value = currentFont.value.size;
-});
 
 // 把文字排成「每行 COLS 个格子」，回车强制换行，不足补齐空格
 const rows = computed(() => {
