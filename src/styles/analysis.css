@@ -164,7 +164,18 @@
 .kq-q-src-sep { color: var(--muted); }
 .kq-q-src a { color: var(--brand); text-decoration: none; }
 .kq-q-src a:hover { text-decoration: underline; }
-.kq-q-src a:hover { text-decoration: underline; }
+.kq-q-optsrc-label {
+  display: inline-block;
+  min-width: 1em;
+  margin-right: 4px;
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--brand);
+  background: #eef3fc;
+  border-radius: 4px;
+}
 
 /* 卡片 */
 .kq-card {

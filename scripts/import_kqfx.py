@@ -45,16 +45,12 @@ OVERRIDES = {
     ],
     "2022-06": [
         {"name": "《坚定不移走中国特色社会主义法治道路 为全面建设社会主义现代化国家提供有力法治保障》", "url": "http://chinapeace.gov.cn/app/c100078/2020-11/17/content_12415268.shtml"},
-        {"name": "《法治政府建设实施纲要（2021—2025年）》", "url": "http://cpc.people.com.cn/n1/2021/0811/c64387-32189902.html"},
     ],
     "2022-08": [
         {"name": "《在全国脱贫攻坚总结表彰大会上的讲话》", "url": "https://www.henan.gov.cn/2021/02-25/2098275.html"},
-        {"name": "《关于实现巩固拓展脱贫攻坚成果同乡村振兴有效衔接的意见》", "url": "https://www.gov.cn/zhengce/2021-03/22/content_5594969.htm"},
     ],
     "2023-01": [
         {"name": "党的二十大报告（第三部分）", "url": "https://www.12371.cn/2022/10/16/ARTI1665900496746442.shtml"},
-        {"name": "《扎实推动共同富裕》", "url": "https://www.dswxyjy.org.cn/BIG5/n1/2021/1015/c423712-32255094.html"},
-        {"name": "“七一”讲话", "url": "https://www.ccdi.gov.cn/toutiao/202107/t20210701_245332.html"},
     ],
     "2023-12": [
         {"name": "《二〇二二年新年贺词》", "url": "http://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/content/2022/content_5669417.htm"},
@@ -67,7 +63,6 @@ OVERRIDES = {
     ],
     "2024-08": [
         {"name": "习近平关于党的建设和组织工作的重要指示", "url": "https://www.12371.cn/2023/08/22/ARTI1692668963573633.shtml"},
-        {"name": "党的十九大报告", "url": "https://cpc.people.com.cn/n1/2017/1028/c64094-29613660-15.html"},
     ],
     "2025-04": [
         {"name": "《在纪念红军长征胜利80周年大会上的讲话》", "url": "http://www.locpg.gov.cn/zt/2021-06/04/c_1211185828.htm"},
@@ -75,16 +70,12 @@ OVERRIDES = {
     ],
     "2026-05": [
         {"name": "《坚持法治国家、法治政府、法治社会一体建设》", "url": "http://m.people.cn/n4/0/2020/0421/c25-13885541-3_2.html"},
-        {"name": "中央全面依法治国工作会议讲话（2020-11-16）", "url": "http://chinapeace.gov.cn/app/c100078/2020-11/17/content_12415268.shtml"},
     ],
     "2026-11": [
         {"name": "《牢牢把住粮食安全主动权》", "url": "https://www.12371.cn/2022/09/24/ARTI1664016693719725.shtml"},
         {"name": "关于做好新时代党的统一战线工作的重要思想", "url": "https://www.qstheory.cn/zhuanqu/2024-01/16/c_1130060822.htm"},
     ],
-    "2026-12": [
-        {"name": "《加快建设教育强国》", "url": "https://www.ccps.gov.cn/xxsxk/zyls/202505/t20250531_167231.shtml"},
-        {"name": "二十届中央政治局第五次集体学习讲话", "url": "http://politics.people.com.cn/n1/2023/0530/c1024-40001653.html"},
-    ],
+    "2026-12": [],
     "2026-15": [
         {"name": "2022年春季中青年干部培训班讲话", "url": "https://www.qstheory.cn/wp/2022-03/03/c_1128433233.htm"},
         {"name": "2024年度民主生活会讲话（党性修养）", "url": "https://www.ccdi.gov.cn/toutiaon/202412/t20241216_394496_m.html"},
@@ -99,7 +90,6 @@ OVERRIDES = {
     ],
     "2027-01": [
         {"name": "《树立和践行正确政绩观》（《求是》2026年第7期）", "url": "https://www.nopss.gov.cn/n1/2026/0401/c432288-40692910.html"},
-        {"name": "二十届三中全会《决定》第（58）条", "url": "https://www.12371.cn/2024/08/14/ARTI1723601239398987.shtml"},
     ],
     "2027-02": [
         {"name": "《习近平关于基层治理论述摘编》", "url": "https://www.12371.cn/2024/01/12/ARTI1705015679208789.shtml"},
@@ -107,16 +97,11 @@ OVERRIDES = {
     ],
     "2027-03": [
         {"name": "《前瞻布局和发展未来产业》（《求是》2026年第11期）", "url": "https://www.hubei.gov.cn/2019/ttxw/zsj/202605/t20260531_5947189.shtml"},
-        {"name": "新华社报道《习近平总书记指引未来产业发展》", "url": "https://www.nmg.gov.cn/zwyw/qgyw/202602/t20260213_2862909.html"},
     ],
     "2027-05": [
         {"name": "《加强基础研究 实现高水平科技自立自强》（《求是》2023年第15期）", "url": "https://www.qstheory.cn/zhuanqu/2023-08/05/c_1129787626.htm"},
-        {"name": "《在加强基础研究座谈会上的讲话》（《求是》2026年第18期）", "url": "https://www.ccdi.gov.cn/toutiaon/202609/t20260915_512564_m.html"},
     ],
-    "2027-10": [
-        {"name": "《中华人民共和国生态环境法典》相关", "url": "https://sthjj.weinan.gov.cn/zfxxgk/fdzdgknr/zcfg/2072859202275127298.html"},
-        {"name": "《提高防灾减灾救灾能力》", "url": "https://www.ccdi.gov.cn/toutiaon/202608/t20260815_506893_m.html"},
-    ],
+    "2027-10": [],
     "2027-12": [
         {"name": "《携手迎接挑战，合作开创未来》（博鳌2022年会演讲）", "url": "http://qstheory.cn/qshyjx/2022-04/23/c_1128587888.htm"},
         {"name": "《弘扬和平共处五项原则 携手构建人类命运共同体》", "url": "https://www.gov.cn/zhengce/202505/content_7023405.htm"},
@@ -132,6 +117,64 @@ OVERRIDES = {
     "2027-15": [
         {"name": "2026年政府工作报告", "url": "http://www.ce.cn/xwzx/gnsz/gdxw/202603/t20260309_2813318.shtml"},
         {"name": "央行结构性货币政策（八项措施）", "url": "http://finance.people.com.cn/BIG5/n1/2026/0115/c1004-40646131.html"},
+    ],
+    "2027-18": [
+        {"name": "《马克思主义基本原理》教材（马克思主义文化观）", "url": ""},
+    ],
+}
+
+# 选项出处：某几个选项另有实质来源（区别于题干/材料本身），只给有实质内容的选项附链接。
+# 结构：{id: [{label, name, url}]}；无实质来源的选项不列，前端就不显示「选项出处」。
+OPTION_SOURCES = {
+    "2022-06": [
+        {"label": "③", "name": "《法治政府建设实施纲要（2021—2025年）》",
+         "url": "http://cpc.people.com.cn/n1/2021/0811/c64387-32189902.html"},
+    ],
+    "2022-08": [
+        {"label": "D", "name": "《关于实现巩固拓展脱贫攻坚成果同乡村振兴有效衔接的意见》",
+         "url": "https://www.gov.cn/zhengce/2021-03/22/content_5594969.htm"},
+    ],
+    "2023-01": [
+        {"label": "①⑤", "name": "《扎实推动共同富裕》",
+         "url": "https://www.dswxyjy.org.cn/BIG5/n1/2021/1015/c423712-32255094.html"},
+        {"label": "①⑤", "name": "“七一”讲话（2021-07-01）",
+         "url": "https://www.ccdi.gov.cn/toutiao/202107/t20210701_245332.html"},
+    ],
+    "2024-08": [
+        {"label": "④⑤", "name": "党的十九大报告（党的建设总要求）",
+         "url": "https://cpc.people.com.cn/n1/2017/1028/c64094-29613660-15.html"},
+    ],
+    "2026-05": [
+        {"label": "A/D", "name": "中央全面依法治国工作会议讲话（2020-11-16）",
+         "url": "http://chinapeace.gov.cn/app/c100078/2020-11/17/content_12415268.shtml"},
+    ],
+    "2026-12": [
+        {"label": "B/C", "name": "《加快建设教育强国》（《求是》2025年第11期）",
+         "url": "https://www.ccps.gov.cn/xxsxk/zyls/202505/t20250531_167231.shtml"},
+        {"label": "D", "name": "二十届中央政治局第五次集体学习讲话",
+         "url": "http://politics.people.com.cn/n1/2023/0530/c1024-40001653.html"},
+    ],
+    "2027-01": [
+        {"label": "①", "name": "二十届三中全会《决定》第（58）条",
+         "url": "https://www.12371.cn/2024/08/14/ARTI1723601239398987.shtml"},
+    ],
+    "2027-03": [
+        {"label": "C", "name": "新华社报道《习近平总书记指引未来产业发展》",
+         "url": "https://www.nmg.gov.cn/zwyw/qgyw/202602/t20260213_2862909.html"},
+    ],
+    "2027-05": [
+        {"label": "A", "name": "《在加强基础研究座谈会上的讲话》（《求是》2026年第18期）",
+         "url": "https://www.ccdi.gov.cn/toutiaon/202609/t20260915_512564_m.html"},
+    ],
+    "2027-10": [
+        {"label": "B", "name": "《中华人民共和国生态环境法典》第119条",
+         "url": "https://sthjj.weinan.gov.cn/zfxxgk/fdzdgknr/zcfg/2072859202275127298.html"},
+        {"label": "C/D", "name": "《提高防灾减灾救灾能力》（《求是》2026年第16期）",
+         "url": "https://www.ccdi.gov.cn/toutiaon/202608/t20260815_506893_m.html"},
+    ],
+    "2027-18": [
+        {"label": "B", "name": "党的十九大报告",
+         "url": "https://cpc.people.com.cn/n1/2017/1028/c64094-29613660-9.html"},
     ],
 }
 
@@ -272,8 +315,9 @@ def build():
         urls = [u for u in s.get("urls", []) if u]
         if not title and not urls:
             title = "出处未收录"
-        sources = build_sources(qid, title, urls)
-        content = json.dumps(sources, ensure_ascii=False)
+        stem_sources = build_sources(qid, title, urls)
+        opt_sources = OPTION_SOURCES.get(qid, [])
+        content = json.dumps({"stem": stem_sources, "options": opt_sources}, ensure_ascii=False)
         smid = "src-" + hashlib.sha1(f"{title}|{content}".encode()).hexdigest()[:16]
         key = (title, content)
         if key not in materials:

@@ -127,8 +127,24 @@
                     <span v-if="si < q.material.sources.length - 1" class="kq-q-src-sep">、</span>
                   </template>
                 </template>
-                <span v-else-if="q.material">{{ q.material.title }}</span>
                 <span v-else>—</span>
+              </div>
+              <div v-if="q.material && q.material.optionSources.length" class="kq-q-src">
+                <span class="kq-q-src-label">选项出处：</span>
+                <template v-for="(s, si) in q.material.optionSources" :key="si">
+                  <span v-if="s.label" class="kq-q-optsrc-label">{{ s.label }}</span>
+                  <a
+                    v-if="s.url"
+                    :href="s.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ s.name || s.url }}</a>
+                  <span v-else class="kq-q-src-title">{{ s.name }}</span>
+                  <span
+                    v-if="si < q.material.optionSources.length - 1"
+                    class="kq-q-src-sep"
+                  >；</span>
+                </template>
               </div>
             </article>
           </div>
@@ -304,22 +320,34 @@ function questionCacheKey() {
   return `${subjectKey.value}|${regionKey.value}|${year.value}`;
 }
 
-// 出处：materials.content 存 [{name,url}] 的 JSON 数组（兼容旧的纯 URL / URL 数组）
-function parseSources(content) {
-  if (!content) return [];
+function parseSources(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .map((x) =>
+      typeof x === "string" ? { name: "", url: x } : { name: x?.name || "", url: x?.url || "" }
+    )
+    .filter((s) => s.url || s.name);
+}
+
+// 出处：materials.content 存 {stem:[{name,url}], options:[{label,name,url}]} 的 JSON
+// 兼容旧的扁平数组 [{name,url}] / 单条 URL
+function parseMaterial(content) {
+  if (!content) return { sources: [], optionSources: [] };
   try {
-    const arr = JSON.parse(content);
-    if (Array.isArray(arr)) {
-      return arr
-        .map((x) =>
-          typeof x === "string" ? { name: "", url: x } : { name: x?.name || "", url: x?.url || "" }
-        )
-        .filter((s) => s.url || s.name);
+    const obj = JSON.parse(content);
+    if (obj && !Array.isArray(obj)) {
+      return {
+        sources: parseSources(obj.stem),
+        optionSources: (Array.isArray(obj.options) ? obj.options : [])
+          .map((x) => ({ label: x?.label || "", name: x?.name || "", url: x?.url || "" }))
+          .filter((s) => s.url || s.name),
+      };
     }
+    if (Array.isArray(obj)) return { sources: parseSources(obj), optionSources: [] };
   } catch (e) {
     /* 旧格式：单条 URL */
   }
-  return [{ name: "", url: content }];
+  return { sources: [{ name: "", url: content }], optionSources: [] };
 }
 
 async function fetchKqQuestions() {
@@ -356,7 +384,8 @@ async function fetchKqQuestions() {
     if (error) throw error;
     const list = (data || []).map((q) => {
       if (q.material) {
-        q.material = { ...q.material, sources: parseSources(q.material.content) };
+        const { sources, optionSources } = parseMaterial(q.material.content);
+        q.material = { ...q.material, sources, optionSources };
       }
       return q;
     });
