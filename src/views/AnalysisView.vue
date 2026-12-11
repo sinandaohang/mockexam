@@ -129,9 +129,13 @@
                 </template>
                 <span v-else>—</span>
               </div>
-              <div v-if="q.material && q.material.optionSources.length" class="kq-q-src">
-                <span class="kq-q-src-label">选项出处：</span>
-                <template v-for="(s, si) in q.material.optionSources" :key="si">
+              <div
+                v-for="grp in q.material && q.material.optionGroups"
+                :key="grp.label"
+                class="kq-q-src"
+              >
+                <span class="kq-q-src-label">{{ grp.label }}：</span>
+                <template v-for="(s, si) in grp.items" :key="si">
                   <span v-if="s.label" class="kq-q-optsrc-label">{{ s.label }}</span>
                   <a
                     v-if="s.url"
@@ -140,10 +144,7 @@
                     rel="noopener noreferrer"
                   >{{ s.name || s.url }}</a>
                   <span v-else class="kq-q-src-title">{{ s.name }}</span>
-                  <span
-                    v-if="si < q.material.optionSources.length - 1"
-                    class="kq-q-src-sep"
-                  >；</span>
+                  <span v-if="si < grp.items.length - 1" class="kq-q-src-sep">；</span>
                 </template>
               </div>
             </article>
@@ -329,25 +330,35 @@ function parseSources(arr) {
     .filter((s) => s.url || s.name);
 }
 
+// 选项出处分两类：题干中的分项（①②③…）和 A/B/C/D 选项
+const STEM_ITEM_RE = /^[①②③④⑤⑥⑦⑧⑨⑩\s]+$/;
+
+function buildOptionGroups(options) {
+  const list = (Array.isArray(options) ? options : [])
+    .map((x) => ({ label: x?.label || "", name: x?.name || "", url: x?.url || "" }))
+    .filter((s) => s.url || s.name);
+  const stemItems = list.filter((s) => STEM_ITEM_RE.test(s.label));
+  const choiceItems = list.filter((s) => !STEM_ITEM_RE.test(s.label));
+  const groups = [];
+  if (stemItems.length) groups.push({ label: "题干分项出处", items: stemItems });
+  if (choiceItems.length) groups.push({ label: "选项出处", items: choiceItems });
+  return groups;
+}
+
 // 出处：materials.content 存 {stem:[{name,url}], options:[{label,name,url}]} 的 JSON
 // 兼容旧的扁平数组 [{name,url}] / 单条 URL
 function parseMaterial(content) {
-  if (!content) return { sources: [], optionSources: [] };
+  if (!content) return { sources: [], optionGroups: [] };
   try {
     const obj = JSON.parse(content);
     if (obj && !Array.isArray(obj)) {
-      return {
-        sources: parseSources(obj.stem),
-        optionSources: (Array.isArray(obj.options) ? obj.options : [])
-          .map((x) => ({ label: x?.label || "", name: x?.name || "", url: x?.url || "" }))
-          .filter((s) => s.url || s.name),
-      };
+      return { sources: parseSources(obj.stem), optionGroups: buildOptionGroups(obj.options) };
     }
-    if (Array.isArray(obj)) return { sources: parseSources(obj), optionSources: [] };
+    if (Array.isArray(obj)) return { sources: parseSources(obj), optionGroups: [] };
   } catch (e) {
     /* 旧格式：单条 URL */
   }
-  return { sources: [{ name: "", url: content }], optionSources: [] };
+  return { sources: [{ name: "", url: content }], optionGroups: [] };
 }
 
 async function fetchKqQuestions() {
@@ -384,8 +395,8 @@ async function fetchKqQuestions() {
     if (error) throw error;
     const list = (data || []).map((q) => {
       if (q.material) {
-        const { sources, optionSources } = parseMaterial(q.material.content);
-        q.material = { ...q.material, sources, optionSources };
+        const { sources, optionGroups } = parseMaterial(q.material.content);
+        q.material = { ...q.material, sources, optionGroups };
       }
       return q;
     });
