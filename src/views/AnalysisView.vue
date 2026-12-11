@@ -115,27 +115,19 @@
               </ul>
               <div class="kq-q-src">
                 <span class="kq-q-src-label">材料出处：</span>
-                <template v-if="q.material">
-                  <a
-                    v-if="q.material.urls.length === 1"
-                    :href="q.material.urls[0]"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{ q.material.title || q.material.urls[0] }}</a>
-                  <span v-else-if="q.material.urls.length > 1" class="kq-q-src-multi">
-                    <span class="kq-q-src-title">{{ q.material.title }}</span>
+                <template v-if="q.material && q.material.sources.length">
+                  <template v-for="(s, si) in q.material.sources" :key="si">
                     <a
-                      v-for="(u, ui) in q.material.urls"
-                      :key="ui"
-                      class="kq-q-src-link"
-                      :href="u"
+                      v-if="s.url"
+                      :href="s.url"
                       target="_blank"
                       rel="noopener noreferrer"
-                      :title="u"
-                    >链接{{ ui + 1 }}</a>
-                  </span>
-                  <span v-else>{{ q.material.title }}</span>
+                    >{{ s.name || s.url }}</a>
+                    <span v-else class="kq-q-src-title">{{ s.name }}</span>
+                    <span v-if="si < q.material.sources.length - 1" class="kq-q-src-sep">、</span>
+                  </template>
                 </template>
+                <span v-else-if="q.material">{{ q.material.title }}</span>
                 <span v-else>—</span>
               </div>
             </article>
@@ -312,16 +304,22 @@ function questionCacheKey() {
   return `${subjectKey.value}|${regionKey.value}|${year.value}`;
 }
 
-// 出处链接：materials.content 存 URL 的 JSON 数组（兼容旧的纯 URL 字符串）
-function parseMaterialUrls(content) {
+// 出处：materials.content 存 [{name,url}] 的 JSON 数组（兼容旧的纯 URL / URL 数组）
+function parseSources(content) {
   if (!content) return [];
   try {
     const arr = JSON.parse(content);
-    if (Array.isArray(arr)) return arr.filter(Boolean);
+    if (Array.isArray(arr)) {
+      return arr
+        .map((x) =>
+          typeof x === "string" ? { name: "", url: x } : { name: x?.name || "", url: x?.url || "" }
+        )
+        .filter((s) => s.url || s.name);
+    }
   } catch (e) {
     /* 旧格式：单条 URL */
   }
-  return [content];
+  return [{ name: "", url: content }];
 }
 
 async function fetchKqQuestions() {
@@ -358,7 +356,7 @@ async function fetchKqQuestions() {
     if (error) throw error;
     const list = (data || []).map((q) => {
       if (q.material) {
-        q.material = { ...q.material, urls: parseMaterialUrls(q.material.content) };
+        q.material = { ...q.material, sources: parseSources(q.material.content) };
       }
       return q;
     });

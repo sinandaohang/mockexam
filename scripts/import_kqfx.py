@@ -35,6 +35,106 @@ KQ_SOURCE_ID = "kqfx-zzll-gk-std"
 PAPER_TITLE = "国考行测 · 政治理论题库（2022—2027）"
 URL_RE = re.compile(r"https?://[^\s；;，、。|)>\]]+")
 
+# 一题多材料：台账「出处文献名称」常在一格里点名多个文件，但主表只记了 1 个链接。
+# 这里按题补全每个材料各自的名称与权威链接（来源：各台账末尾的「附链接」清单及同卷其他题）。
+# 未列出的题按「一个名称 + 其链接」自动生成；多链接但未列的用「出处N」占位。
+OVERRIDES = {
+    "2022-02": [
+        {"name": "《在庆祝中国人民解放军建军90周年大会上的讲话》", "url": "http://www.china.com.cn/news/2017-08/01/content_41329415.htm"},
+        {"name": "党的十九大报告（及党章修正案）", "url": "http://cpc.people.com.cn/19th/n1/2017/1018/c414305-29594362.html"},
+    ],
+    "2022-06": [
+        {"name": "《坚定不移走中国特色社会主义法治道路 为全面建设社会主义现代化国家提供有力法治保障》", "url": "http://chinapeace.gov.cn/app/c100078/2020-11/17/content_12415268.shtml"},
+        {"name": "《法治政府建设实施纲要（2021—2025年）》", "url": "http://cpc.people.com.cn/n1/2021/0811/c64387-32189902.html"},
+    ],
+    "2022-08": [
+        {"name": "《在全国脱贫攻坚总结表彰大会上的讲话》", "url": "https://www.henan.gov.cn/2021/02-25/2098275.html"},
+        {"name": "《关于实现巩固拓展脱贫攻坚成果同乡村振兴有效衔接的意见》", "url": "https://www.gov.cn/zhengce/2021-03/22/content_5594969.htm"},
+    ],
+    "2023-01": [
+        {"name": "党的二十大报告（第三部分）", "url": "https://www.12371.cn/2022/10/16/ARTI1665900496746442.shtml"},
+        {"name": "《扎实推动共同富裕》", "url": "https://www.dswxyjy.org.cn/BIG5/n1/2021/1015/c423712-32255094.html"},
+        {"name": "“七一”讲话", "url": "https://www.ccdi.gov.cn/toutiao/202107/t20210701_245332.html"},
+    ],
+    "2023-12": [
+        {"name": "《二〇二二年新年贺词》", "url": "http://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/content/2022/content_5669417.htm"},
+        {"name": "“羲和号”发射报道", "url": "http://www.news.cn/politics/2021-10/15/c_1127962468.htm"},
+    ],
+    "2024-06": [
+        {"name": "《习近平关于调查研究论述摘编》", "url": "https://www.12371.cn/special/dcyj/"},
+        {"name": "内蒙古考察讲话", "url": "https://www.12371.cn/2023/06/09/ARTI1686276196201178.shtml"},
+        {"name": "四川考察讲话", "url": "https://www.12371.cn/2023/07/31/ARTI1690793409383551.shtml"},
+    ],
+    "2024-08": [
+        {"name": "习近平关于党的建设和组织工作的重要指示", "url": "https://www.12371.cn/2023/08/22/ARTI1692668963573633.shtml"},
+        {"name": "党的十九大报告", "url": "https://cpc.people.com.cn/n1/2017/1028/c64094-29613660-15.html"},
+    ],
+    "2025-04": [
+        {"name": "《在纪念红军长征胜利80周年大会上的讲话》", "url": "http://www.locpg.gov.cn/zt/2021-06/04/c_1211185828.htm"},
+        {"name": "《坚定理想信念 补足精神之钙》（《求是》2021年第21期）", "url": "http://www.qizhiwang.org.cn/BIG5/n1/2021/1101/c422351-32270076.html"},
+    ],
+    "2026-05": [
+        {"name": "《坚持法治国家、法治政府、法治社会一体建设》", "url": "http://m.people.cn/n4/0/2020/0421/c25-13885541-3_2.html"},
+        {"name": "中央全面依法治国工作会议讲话（2020-11-16）", "url": "http://chinapeace.gov.cn/app/c100078/2020-11/17/content_12415268.shtml"},
+    ],
+    "2026-11": [
+        {"name": "《牢牢把住粮食安全主动权》", "url": "https://www.12371.cn/2022/09/24/ARTI1664016693719725.shtml"},
+        {"name": "关于做好新时代党的统一战线工作的重要思想", "url": "https://www.qstheory.cn/zhuanqu/2024-01/16/c_1130060822.htm"},
+    ],
+    "2026-12": [
+        {"name": "《加快建设教育强国》", "url": "https://www.ccps.gov.cn/xxsxk/zyls/202505/t20250531_167231.shtml"},
+        {"name": "二十届中央政治局第五次集体学习讲话", "url": "http://politics.people.com.cn/n1/2023/0530/c1024-40001653.html"},
+    ],
+    "2026-15": [
+        {"name": "2022年春季中青年干部培训班讲话", "url": "https://www.qstheory.cn/wp/2022-03/03/c_1128433233.htm"},
+        {"name": "2024年度民主生活会讲话（党性修养）", "url": "https://www.ccdi.gov.cn/toutiaon/202412/t20241216_394496_m.html"},
+    ],
+    "2026-17": [
+        {"name": "恩格斯《致韦尔纳·桑巴特》（1895-03-11）", "url": "https://www.qstheory.cn/2018-05/04/c_1122784846.htm"},
+        {"name": "习近平《在纪念马克思诞辰200周年大会上的讲话》", "url": "https://news.12371.cn/2018/05/04/ARTI1525405053580698.shtml"},
+    ],
+    "2026-19": [
+        {"name": "习近平地方考察/代表团审议讲话（多源）", "url": "https://www.theorychina.org.cn/c/2025-07-08/1528644.shtml"},
+        {"name": "交通运输工作相关报道", "url": "https://www.mot.gov.cn/jiaotongyaowen/202405/t20240528_4140029.html"},
+    ],
+    "2027-01": [
+        {"name": "《树立和践行正确政绩观》（《求是》2026年第7期）", "url": "https://www.nopss.gov.cn/n1/2026/0401/c432288-40692910.html"},
+        {"name": "二十届三中全会《决定》第（58）条", "url": "https://www.12371.cn/2024/08/14/ARTI1723601239398987.shtml"},
+    ],
+    "2027-02": [
+        {"name": "《习近平关于基层治理论述摘编》", "url": "https://www.12371.cn/2024/01/12/ARTI1705015679208789.shtml"},
+        {"name": "《乡村全面振兴规划（2024—2027年）》", "url": "https://www.gov.cn/zhengce/202501/content_7000499.htm"},
+    ],
+    "2027-03": [
+        {"name": "《前瞻布局和发展未来产业》（《求是》2026年第11期）", "url": "https://www.hubei.gov.cn/2019/ttxw/zsj/202605/t20260531_5947189.shtml"},
+        {"name": "新华社报道《习近平总书记指引未来产业发展》", "url": "https://www.nmg.gov.cn/zwyw/qgyw/202602/t20260213_2862909.html"},
+    ],
+    "2027-05": [
+        {"name": "《加强基础研究 实现高水平科技自立自强》（《求是》2023年第15期）", "url": "https://www.qstheory.cn/zhuanqu/2023-08/05/c_1129787626.htm"},
+        {"name": "《在加强基础研究座谈会上的讲话》（《求是》2026年第18期）", "url": "https://www.ccdi.gov.cn/toutiaon/202609/t20260915_512564_m.html"},
+    ],
+    "2027-10": [
+        {"name": "《中华人民共和国生态环境法典》相关", "url": "https://sthjj.weinan.gov.cn/zfxxgk/fdzdgknr/zcfg/2072859202275127298.html"},
+        {"name": "《提高防灾减灾救灾能力》", "url": "https://www.ccdi.gov.cn/toutiaon/202608/t20260815_506893_m.html"},
+    ],
+    "2027-12": [
+        {"name": "《携手迎接挑战，合作开创未来》（博鳌2022年会演讲）", "url": "http://qstheory.cn/qshyjx/2022-04/23/c_1128587888.htm"},
+        {"name": "《弘扬和平共处五项原则 携手构建人类命运共同体》", "url": "https://www.gov.cn/zhengce/202505/content_7023405.htm"},
+    ],
+    "2027-13": [
+        {"name": "《关于持续推进城市更新行动的意见》", "url": "https://www.gov.cn/gongbao/2025/issue_12066/202505/content_7025479.html"},
+        {"name": "广州荔湾“第五立面”私搭乱建整治实践", "url": "https://www.gz.gov.cn/xw/zwlb/gqdt/lwq/content/mpost_10586337.html"},
+    ],
+    "2027-14": [
+        {"name": "《关于加快经济社会发展全面绿色转型的意见》", "url": "https://www.gov.cn/zhengce/202408/content_6967663.htm"},
+        {"name": "天津港“智慧零碳”码头报道", "url": "http://www.news.cn/photo/20260616/11dd5160205b4e4b8b5d820ec4cb72e4/c.html"},
+    ],
+    "2027-15": [
+        {"name": "2026年政府工作报告", "url": "http://www.ce.cn/xwzx/gnsz/gdxw/202603/t20260309_2813318.shtml"},
+        {"name": "央行结构性货币政策（八项措施）", "url": "http://finance.people.com.cn/BIG5/n1/2026/0115/c1004-40646131.html"},
+    ],
+}
+
 
 def load_env():
     env = dict(os.environ)
@@ -135,13 +235,15 @@ def parse_ledgers():
     return src
 
 
-def mat_key(title, urls):
-    return (title, tuple(urls))
-
-
-def mat_id(title, urls):
-    """材料稳定 ID：title + 全部 URL。"""
-    return "src-" + hashlib.sha1(f"{title}|{'|'.join(urls)}".encode()).hexdigest()[:16]
+def build_sources(qid, title, urls):
+    """返回该题的 [{name,url}]：优先用 OVERRIDES，否则按名称/链接生成。"""
+    if qid in OVERRIDES:
+        return OVERRIDES[qid]
+    if len(urls) == 1:
+        return [{"name": title, "url": urls[0]}]
+    if len(urls) > 1:
+        return [{"name": f"出处{i + 1}", "url": u} for i, u in enumerate(urls)]
+    return [{"name": title, "url": ""}]
 
 
 def build():
@@ -161,30 +263,26 @@ def build():
     mapped.sort(key=lambda x: x[0])
     letter = {"A": 0, "B": 1, "C": 2, "D": 3}
 
-    # 材料（出处）去重：key=(title, urls)；content 存 URL 的 JSON 数组（可能多条）
+    # 材料（出处）：每题一组 {name,url}；content 存该数组的 JSON
     materials = {}
+    srcmap = {}
     for qid, r in mapped:
         s = src.get(qid, {})
         title = s.get("title", "").strip()
         urls = [u for u in s.get("urls", []) if u]
         if not title and not urls:
             title = "出处未收录"
-        key = mat_key(title, urls)
+        sources = build_sources(qid, title, urls)
+        content = json.dumps(sources, ensure_ascii=False)
+        smid = "src-" + hashlib.sha1(f"{title}|{content}".encode()).hexdigest()[:16]
+        key = (title, content)
         if key not in materials:
-            materials[key] = {
-                "source_material_id": mat_id(title, urls),
-                "title": title,
-                "content": json.dumps(urls, ensure_ascii=False),
-            }
+            materials[key] = {"source_material_id": smid, "title": title, "content": content}
+        srcmap[qid] = materials[key]["source_material_id"]
 
     questions = []
     for no, (qid, r) in enumerate(mapped, start=1):
-        s = src.get(qid, {})
-        title = s.get("title", "").strip()
-        urls = [u for u in s.get("urls", []) if u]
-        if not title and not urls:
-            title = "出处未收录"
-        smid = materials[mat_key(title, urls)]["source_material_id"]
+        smid = srcmap[qid]
         ans = (r["正确答案"] or "").strip().upper()
         rate = r["正确率(%)"].strip()
         questions.append({
