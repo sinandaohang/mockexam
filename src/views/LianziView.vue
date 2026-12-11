@@ -40,23 +40,14 @@
 import { computed, ref } from "vue";
 
 const FONTS = [
-  { key: "kaishu", label: "方正楷体", family: '"LianziKai", "KaiTi", serif' },
-  { key: "jiangxi", label: "江西拙楷", family: '"LianziJiangxi", "KaiTi", serif' },
-  { key: "youran", label: "悠然小楷", family: '"LianziYouran", "KaiTi", serif' },
-  { key: "chunfeng", label: "春风楷", family: '"LianziChunfeng", "KaiTi", serif' },
-  { key: "qiuhong", label: "秋鸿楷", family: '"LianziQiuhong", "KaiTi", serif' },
-  { key: "xingkai", label: "夏行楷", family: '"LianziXingKai", "KaiTi", cursive' },
-  { key: "xingshu", label: "志莽行书", family: '"LianziXingShu", cursive' },
   { key: "shoushu", label: "手书体", family: '"LianziShoushu", cursive' },
-  { key: "muyaoSoft", label: "沐瑶软笔", family: '"LianziMuyaoSoft", cursive' },
-  { key: "muyaoFree", label: "沐瑶随心", family: '"LianziMuyaoFree", cursive' },
-  { key: "foxi", label: "佛系体", family: '"LianziFoxi", cursive' },
+  { key: "hardpen", label: "硬笔行书", family: '"LianziHardPen", "KaiTi", cursive' },
 ];
 
 const COLS = 25; // 固定每行 25 字
 const MIN_ROWS = 10;
 
-const fontKey = ref("kaishu");
+const fontKey = ref("shoushu");
 const text = ref("");
 
 const currentFont = computed(() => FONTS.find((f) => f.key === fontKey.value) || FONTS[0]);

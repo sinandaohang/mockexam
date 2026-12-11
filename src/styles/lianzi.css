@@ -1,57 +1,12 @@
 /* ---------- 练字：字体 ---------- */
 @font-face {
-  font-family: "LianziKai";
-  src: url("../assets/fonts/kaishu.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziXingKai";
-  src: url("../assets/fonts/xingkai.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziXingShu";
-  src: url("../assets/fonts/xingshu.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziJiangxi";
-  src: url("../assets/fonts/jiangxizhuokai.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziYouran";
-  src: url("../assets/fonts/youranxiaokai.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziChunfeng";
-  src: url("../assets/fonts/chunfengkai.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziQiuhong";
-  src: url("../assets/fonts/qiuhongkai.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
   font-family: "LianziShoushu";
   src: url("../assets/fonts/shoushu.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: "LianziMuyaoSoft";
-  src: url("../assets/fonts/muyaoSoft.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziMuyaoFree";
-  src: url("../assets/fonts/muyaoFree.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LianziFoxi";
-  src: url("../assets/fonts/foxi.woff2") format("woff2");
+  font-family: "LianziHardPen";
+  src: url("../assets/fonts/hardpen.woff2") format("woff2");
   font-display: swap;
 }
 
