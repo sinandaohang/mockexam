@@ -115,18 +115,17 @@
   border-bottom: 1px solid #eef1f5;
 }
 .kq-q:last-child { border-bottom: 0; padding-bottom: 2px; }
-/* 题干：左侧编号 + 右侧文本（粉笔样式） */
-.kq-q-body { display: flex; align-items: flex-start; gap: 8px; }
+/* 题干：编号单独一行，题干及后续内容在下一行 */
+.kq-q-body { display: block; }
 .kq-q-no {
-  flex: 0 0 auto;
-  min-width: 1.2em;
+  display: block;
   font-size: 15.5px;
   font-weight: 700;
   line-height: 1.8;
   color: var(--text);
-  text-align: right;
+  margin-bottom: 2px;
 }
-.kq-q-stem { flex: 1; font-size: 15.5px; line-height: 1.8; color: var(--text); }
+.kq-q-stem { font-size: 15.5px; line-height: 1.8; color: var(--text); }
 .kq-q-stem p { margin: 0 0 6px; }
 .kq-q-stem p:last-child { margin-bottom: 0; }
 /* 选项：整行卡片 + 圆形字母（粉笔样式） */
