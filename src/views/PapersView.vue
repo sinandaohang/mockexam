@@ -1,15 +1,12 @@
 <template>
-  <header class="topbar">
-    <router-link to="/" class="back-link" title="返回">‹</router-link>
-    <span class="brand">模拟套卷</span>
-  </header>
+  <Masthead back="/" />
 
   <main class="wrap">
     <section class="app-view">
       <header class="app-head">
         <div class="app-heading">
-          <h2 class="app-h2">选择套卷</h2>
-          <p class="app-sub">点击套卷，进入做题</p>
+          <h2 class="app-h2">模拟套卷</h2>
+          <p class="app-sub">择一卷进入做题，或在卷面右上角下载原卷 PDF</p>
         </div>
       </header>
 
@@ -33,6 +30,7 @@
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { supabase } from "../lib/supabase";
+import Masthead from "../components/Masthead.vue";
 import PaperCard from "../components/PaperCard.vue";
 
 const router = useRouter();

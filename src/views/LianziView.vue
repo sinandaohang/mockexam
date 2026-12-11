@@ -1,11 +1,15 @@
 <template>
-  <header class="topbar">
-    <router-link to="/" class="back-link" title="返回">‹</router-link>
-    <span class="brand">练字</span>
-  </header>
+  <Masthead back="/" />
 
   <main class="wrap lianzi-main">
     <section class="lianzi-wrap">
+      <header class="app-head">
+        <div class="app-heading">
+          <h2 class="app-h2">硬笔练字</h2>
+          <p class="app-sub">选一款字体，输入文字，即得方格稿纸</p>
+        </div>
+      </header>
+
       <div class="font-switch">
         <button
           v-for="f in FONTS"
@@ -13,6 +17,7 @@
           type="button"
           class="font-btn"
           :class="{ active: fontKey === f.key }"
+          :style="{ fontFamily: f.family }"
           @click="fontKey = f.key"
         >{{ f.label }}</button>
       </div>
@@ -38,6 +43,7 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import Masthead from "../components/Masthead.vue";
 
 const FONTS = [
   { key: "shoushu", label: "手书体", size: 28, family: '"LianziShoushu", cursive' },

@@ -1,8 +1,10 @@
 <template>
-  <header class="topbar"><span class="brand">司南导航</span></header>
+  <Masthead />
 
-  <main class="wrap">
-    <section class="card">
+  <main class="wrap auth-wrap">
+    <section class="auth-card">
+      <h1 class="auth-mark">司南导航</h1>
+      <p class="auth-sub">登录后进入行测模拟题库</p>
       <div class="tabs">
         <button
           class="tab"
@@ -72,6 +74,7 @@
 import { reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
+import Masthead from "../components/Masthead.vue";
 
 const auth = useAuthStore();
 const route = useRoute();

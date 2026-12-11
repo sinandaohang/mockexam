@@ -1,8 +1,5 @@
 <template>
-  <header class="topbar">
-    <router-link to="/" class="back-link" title="返回">‹</router-link>
-    <span class="brand">考情分析</span>
-  </header>
+  <Masthead back="/" />
 
   <main class="wrap kq-main">
     <section class="kq-wrap">
@@ -247,6 +244,7 @@
 import { computed, ref } from "vue";
 import { SUBJECTS, SECTOR_COLORS } from "../data/kqfx";
 import { supabase } from "../lib/supabase";
+import Masthead from "../components/Masthead.vue";
 
 const KQ_SOURCE_ID = "kqfx-zzll-gk-std";
 
@@ -276,16 +274,17 @@ const activeStats = computed(() => {
 function sectorColor(name) {
   return SECTOR_COLORS[name] || "#94a3b8";
 }
+// 传统颜料配色（石青 / 花青 / 藤黄 / 石绿 / 黛 / 朱砂 / 赭石 / 绛 / 灰青）
 const CARRIER_COLORS = {
-  重要讲话: "#1f6feb",
-  重要文件: "#3b82f6",
-  重要报告: "#7c3aed",
-  案例材料: "#0e9f9f",
-  重要会议: "#8b5cf6",
-  纯理论: "#f59e0b",
-  时政载体: "#10b981",
-  周年纪念: "#ef4444",
-  人物事迹: "#6b7280",
+  重要讲话: "#2F6C8F",
+  重要文件: "#3A4E8C",
+  重要报告: "#C39A34",
+  案例材料: "#3E7C6A",
+  重要会议: "#5A6470",
+  纯理论: "#B4342A",
+  时政载体: "#A9663A",
+  周年纪念: "#8A3A55",
+  人物事迹: "#7C8290",
 };
 function carrierColor(name) {
   return CARRIER_COLORS[name] || "#94a3b8";

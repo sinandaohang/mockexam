@@ -1,9 +1,9 @@
 <template>
-  <header class="topbar"><span class="brand">司南导航</span></header>
+  <Masthead />
 
-  <main class="wrap">
-    <section class="card">
-      <h2 style="margin:0 0 6px;font-size:19px;">设置新密码</h2>
+  <main class="wrap auth-wrap">
+    <section class="auth-card">
+      <h2 class="auth-mark" style="font-size:21px;">设置新密码</h2>
       <p class="hint">请输入新密码，至少 6 位。</p>
       <form @submit.prevent="onSubmit">
         <label>新密码
@@ -24,6 +24,7 @@
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
+import Masthead from "../components/Masthead.vue";
 
 const auth = useAuthStore();
 const router = useRouter();
