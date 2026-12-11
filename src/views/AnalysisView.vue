@@ -386,12 +386,24 @@ function questionCacheKey() {
   return `${subjectKey.value}|${regionKey.value}|${year.value}`;
 }
 
+// 一条来源里可能用「；配套参考：」并排了两个文献（主文献 + 配套原文），拆成两条分别展示；
+// 官方链接对应最后一条（配套原文），其余（如教材）无链接、以纯文本呈现。
+const SUBREF_SEP = /[；;]\s*配套参考[：:]\s*/;
+
 function parseSources(arr) {
   if (!Array.isArray(arr)) return [];
   return arr
     .map((x) =>
       typeof x === "string" ? { name: "", url: x } : { name: x?.name || "", url: x?.url || "" }
     )
+    .flatMap((s) => {
+      if (s.name && SUBREF_SEP.test(s.name)) {
+        const parts = s.name.split(SUBREF_SEP).map((p) => p.trim()).filter(Boolean);
+        const last = parts.length - 1;
+        return parts.map((name, i) => ({ name, url: i === last ? s.url : "" }));
+      }
+      return [s];
+    })
     .filter((s) => s.url || s.name);
 }
 
