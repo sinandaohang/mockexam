@@ -17,6 +17,19 @@
         >{{ f.label }}</button>
       </div>
 
+      <div class="size-switch">
+        <span class="size-label">字号</span>
+        <input
+          v-model.number="fontSize"
+          type="range"
+          class="size-range"
+          min="14"
+          max="32"
+          step="1"
+        />
+        <span class="size-value">{{ fontSize }}px</span>
+      </div>
+
       <textarea
         v-model="text"
         class="lianzi-input"
@@ -24,7 +37,7 @@
       ></textarea>
 
       <div class="sheet-paper">
-        <div class="sheet-grid" :style="{ '--cols': COLS, fontFamily: currentFont.family }">
+        <div class="sheet-grid" :style="{ '--cols': COLS, '--sheet-font': fontSize + 'px', fontFamily: currentFont.family }">
           <div v-for="(row, ri) in rows" :key="ri" class="sheet-row">
             <div v-for="(ch, ci) in row" :key="ci" class="sheet-cell">{{ ch }}</div>
             <span v-if="(ri + 1) % 8 === 0" class="row-mark">{{ (ri + 1) * COLS }}字</span>
@@ -51,6 +64,7 @@ const MIN_ROWS = 10;
 
 const fontKey = ref("shoushu");
 const text = ref("");
+const fontSize = ref(28); // 字号（px），滑块实时调整
 
 const currentFont = computed(() => FONTS.find((f) => f.key === fontKey.value) || FONTS[0]);
 
