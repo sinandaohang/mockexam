@@ -80,7 +80,7 @@
   top: calc(100% + 2px);    /* 落在行下方的空白间距里 */
   right: 2px;
   font-size: 11px; line-height: 1.2;
-  color: var(--line);
+  color: #000;
   pointer-events: none;
 }
 .sheet-cell {
