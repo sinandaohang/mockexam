@@ -206,6 +206,9 @@
           </div>
         </section>
 
+        <!-- 知识地图（板块/维度 × 年份） -->
+        <KnowledgeMap />
+
         <!-- 命题规律（仅汇总视图显示） -->
         <section v-if="year === '汇总'" class="kq-card">
           <h3 class="kq-card-title">命题规律</h3>
@@ -245,6 +248,7 @@ import { computed, ref } from "vue";
 import { SUBJECTS, SECTOR_COLORS } from "../data/kqfx";
 import { supabase } from "../lib/supabase";
 import Masthead from "../components/Masthead.vue";
+import KnowledgeMap from "../components/KnowledgeMap.vue";
 
 const KQ_SOURCE_ID = "kqfx-zzll-gk-std";
 

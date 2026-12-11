@@ -323,3 +323,180 @@
   .kq-rule-row { grid-template-columns: 1fr; gap: 6px; }
   .kq-rule-year { flex-direction: row; align-items: baseline; gap: 8px; }
 }
+
+/* ---------- 知识地图（板块/维度 × 年份 热力矩阵） ---------- */
+.kq-map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.kq-map-head .kq-card-title { margin: 0; }
+.kq-map-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kq-map-tip { margin: 6px 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.kq-map-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px 2px; }
+.kq-map-grid {
+  display: grid;
+  gap: 3px;
+  min-width: 560px;
+  align-items: stretch;
+  grid-auto-rows: 34px;
+}
+.kq-map-corner { min-height: 24px; }
+.kq-map-year {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.kq-map-sumh { font-weight: 600; color: var(--ink-2); }
+
+/* 板块分组横向带 */
+.kq-map-sec {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 8px 2px 5px;
+  border-top: 1px solid var(--line);
+}
+.kq-map-sec-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.kq-map-sec-name i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  display: inline-block;
+}
+.kq-map-sec-total { font-size: 12px; color: var(--muted); }
+
+/* 维度行标签 */
+.kq-map-dim {
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kq-map-dim.active { color: var(--seal); font-weight: 600; }
+
+/* 热力格 */
+.kq-map-cell {
+  border: 0;
+  border-radius: 3px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: transparent;
+}
+button.kq-map-cell { cursor: pointer; transition: box-shadow 0.12s, transform 0.1s; }
+button.kq-map-cell:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+.kq-map-cell.empty { color: var(--line-strong); font-weight: 400; }
+.kq-map-grid .kq-map-cell.on {
+  box-shadow: inset 0 0 0 2px var(--seal);
+  color: var(--seal);
+}
+
+.kq-map-rowsum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 年合计 */
+.kq-map-footlbl {
+  font-weight: 600;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+.kq-map-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+.kq-map-footall { font-weight: 700; color: var(--seal); }
+
+/* 选中格明细 */
+.kq-map-detail {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--c);
+  border-radius: var(--r);
+}
+.kq-map-detail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.kq-map-detail-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.kq-map-detail-sub { font-size: 12px; color: var(--muted); }
+.kq-map-points { list-style: none; margin: 0; padding: 0; }
+.kq-map-point {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line);
+}
+.kq-map-point:first-child { border-top: 0; padding-top: 0; }
+.kq-map-pt-name { font-size: 13.5px; font-weight: 600; color: var(--ink); flex: 0 0 auto; }
+.kq-map-pt-core { font-size: 12.5px; color: var(--muted); flex: 1 1 140px; min-width: 0; }
+.kq-map-rate {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: 2px;
+}
+.kq-map-rate.hi { color: var(--jade); background: var(--jade-tint); }
+.kq-map-rate.mid { color: var(--ink-2); background: var(--surface); }
+.kq-map-rate.lo { color: var(--seal); background: var(--seal-tint); }
+.kq-map-wrong { flex: 0 0 auto; font-size: 12px; color: var(--muted); }
