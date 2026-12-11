@@ -157,7 +157,7 @@
   color: var(--ink-2);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  border-radius: 50%;
 }
 .kq-q-opt-text { flex: 1; min-width: 0; }
 .kq-q-opt-text p { margin: 0; }
