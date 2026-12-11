@@ -102,11 +102,11 @@
           <div v-else-if="questionsError" class="kq-empty">加载失败：{{ questionsError }}</div>
           <div v-else-if="!questions.length" class="kq-empty">暂无题目</div>
           <div v-else class="kq-qlist">
-            <article v-for="q in questions" :key="q.source_question_id" class="kq-q">
-              <div class="kq-q-head">
-                <span class="kq-q-id">{{ q.source_question_id }}</span>
+            <article v-for="(q, idx) in questions" :key="q.source_question_id" class="kq-q">
+              <div class="kq-q-body">
+                <span class="kq-q-no">{{ idx + 1 }}.</span>
+                <div class="kq-q-stem" v-html="q.stem"></div>
               </div>
-              <div class="kq-q-stem" v-html="q.stem"></div>
               <ul class="kq-q-opts">
                 <li v-for="(opt, i) in q.options" :key="i">
                   <span class="kq-q-opt-label">{{ "ABCD"[i] }}</span>
@@ -207,6 +207,7 @@ const questions = ref([]);
 const questionsLoading = ref(false);
 const questionsError = ref("");
 const kqPaperId = ref("");
+const qCache = new Map(); // 缓存已加载的题目：key → 题目数组
 
 const subject = computed(() => subjects.find((s) => s.key === subjectKey.value) || null);
 const region = computed(
@@ -288,9 +289,22 @@ function resetQuestions() {
   showQuestions.value = false;
   questions.value = [];
   questionsError.value = "";
+  qCache.clear();
+}
+
+function questionCacheKey() {
+  return `${subjectKey.value}|${regionKey.value}|${year.value}`;
 }
 
 async function fetchKqQuestions() {
+  const cacheKey = questionCacheKey();
+  const cached = qCache.get(cacheKey);
+  if (cached) {
+    // 收起/展开或切回已加载过的年份时直接复用，不重复请求
+    questions.value = cached;
+    questionsError.value = "";
+    return;
+  }
   questionsLoading.value = true;
   questionsError.value = "";
   try {
@@ -314,7 +328,9 @@ async function fetchKqQuestions() {
     }
     const { data, error } = await query;
     if (error) throw error;
-    questions.value = data || [];
+    const list = data || [];
+    qCache.set(cacheKey, list);
+    questions.value = list;
   } catch (e) {
     questionsError.value = e.message || String(e);
   } finally {
