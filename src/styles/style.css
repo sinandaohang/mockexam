@@ -1,29 +1,29 @@
 /* =========================================================
    司南导航 · 设计系统
-   视觉语言：考场 · 纸墨朱
-   纸（冷调纸灰） / 墨（温暖近黑） / 朱（朱砂印泥） / 青（松绿·黛蓝）
+   视觉语言：水墨宣纸
+   纸（宣纸暖白） / 墨（温润近黑） / 朱（暗朱印泥） / 青（松绿·黛蓝）
    标题用宋体（印刷试卷·教科书的本相），界面正文用 PingFang 无衬线。
    ========================================================= */
 
 :root {
   /* 纸与墨 */
-  --paper: #EDEDE8;        /* 页面底：冷调纸灰 */
-  --surface: #FCFCF9;      /* 纸面：卡片 / 面板 */
-  --surface-2: #F3F1EB;    /* 次级面：hover / 轨道 */
-  --ink: #1E1D1A;          /* 墨：正文与结构 */
-  --ink-2: #4B4840;        /* 次级墨 */
-  --muted: #6E6A5F;        /* 注释字 */
-  --line: #DBD7CC;         /* 纸线：常规分隔 */
-  --line-strong: #C4BFB0;  /* 纸线：描边 / 控件 */
-  --ink-tint: #E8E6DE;     /* 选中底 */
+  --paper: #F6F1E7;        /* 页面底：宣纸暖白 */
+  --surface: #FBF7EE;      /* 纸面：卡片 / 面板 */
+  --surface-2: #F0E9DA;    /* 次级面：hover / 轨道 */
+  --ink: #22201C;          /* 墨：正文与结构 */
+  --ink-2: #4F4A41;        /* 次级墨 */
+  --muted: #827866;        /* 注释字 */
+  --line: #DDD2BC;         /* 纸线：常规分隔 */
+  --line-strong: #C3B69C;  /* 纸线：描边 / 控件 */
+  --ink-tint: #EAE3D4;     /* 选中底 */
 
   /* 朱与青 */
-  --seal: #B4342A;         /* 朱砂 / 印泥 */
-  --seal-dark: #93281F;
-  --seal-tint: #F3E3DE;    /* 朱砂淡底 */
-  --jade: #2F6B4F;         /* 松绿：正确 */
-  --jade-tint: #E3EDE6;
-  --indigo: #33506B;       /* 黛蓝：辅助 */
+  --seal: #A6372A;         /* 暗朱 / 印泥 */
+  --seal-dark: #872B20;
+  --seal-tint: #F2DDD6;    /* 朱砂淡底 */
+  --jade: #3F6B4A;         /* 松绿：正确 */
+  --jade-tint: #E6ECDF;
+  --indigo: #40506B;       /* 黛蓝：辅助 */
 
   /* 字体 */
   --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
@@ -31,9 +31,9 @@
   --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
 
   /* 尺度 */
-  --r: 4px;
-  --r-lg: 8px;
-  --shadow: 0 1px 2px rgba(30, 29, 26, 0.04);
+  --r: 3px;
+  --r-lg: 6px;
+  --shadow: 0 1px 2px rgba(34, 32, 28, 0.04);
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +45,10 @@ body {
   font-size: 16px;
   line-height: 1.65;
   color: var(--ink);
-  background: var(--paper);
+  background:
+    radial-gradient(1200px 620px at 82% -12%, rgba(166, 55, 42, 0.05), transparent 62%),
+    radial-gradient(900px 520px at -12% 8%, rgba(80, 70, 55, 0.06), transparent 60%),
+    var(--paper);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -69,7 +72,7 @@ img { max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(237, 237, 232, 0.88);
+  background: rgba(246, 241, 231, 0.9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -125,7 +128,7 @@ img { max-width: 100%; }
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
 }
 .mast-right { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .mast-user {
@@ -316,7 +319,7 @@ input:focus, textarea:focus {
   font-weight: 700;
   font-size: clamp(34px, 5.4vw, 54px);
   line-height: 1.14;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
   margin: 0 0 22px;
   color: var(--ink);
 }
