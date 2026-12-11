@@ -9,6 +9,16 @@
   src: url("../assets/fonts/hardpen.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "LianziZhushi";
+  src: url("../assets/fonts/zhushi.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LianziHanchan";
+  src: url("../assets/fonts/hanchan.woff2") format("woff2");
+  font-display: swap;
+}
 
 /* ---------- 练字：页面 ---------- */
 .lianzi-main { align-items: flex-start; }

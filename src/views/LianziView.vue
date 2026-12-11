@@ -42,6 +42,8 @@ import { computed, ref } from "vue";
 const FONTS = [
   { key: "shoushu", label: "手书体", family: '"LianziShoushu", cursive' },
   { key: "hardpen", label: "硬笔行书", family: '"LianziHardPen", "KaiTi", cursive' },
+  { key: "zhushi", label: "竹石体", family: '"LianziZhushi", cursive' },
+  { key: "hanchan", label: "寒蝉体", family: '"LianziHanchan", cursive' },
 ];
 
 const COLS = 25; // 固定每行 25 字

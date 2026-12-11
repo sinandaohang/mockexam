@@ -6,5 +6,7 @@
 |---|---|---|---|
 | `shoushu.woff2` | 手书体 | 手写连笔 | [wordshub/free-font](https://github.com/wordshub/free-font) `assets/font/中文/其他字体/手书体.ttf` |
 | `hardpen.woff2` | 瑞美加张清平硬笔行书 | 硬笔行书 | 用户提供 `瑞美加张清平硬笔行书.ttf` |
+| `zhushi.woff2` | 杨任东竹石体 | 手写/艺术 | 用户提供 `杨任东竹石体-Regular.ttf` |
+| `hanchan.woff2` | 云峰寒蝉体 | 手写/艺术 | 用户提供 `云峰寒蝉体.ttf` |
 
 手书体请以原仓库授权说明为准：https://github.com/wordshub/free-font
