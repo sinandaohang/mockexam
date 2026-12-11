@@ -139,7 +139,7 @@
   font-size: 15px;
   line-height: 1.65;
   color: var(--text);
-  background: #f7f8fa;
+  background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
   transition: background .12s, border-color .12s;
