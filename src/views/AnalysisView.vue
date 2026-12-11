@@ -209,9 +209,9 @@
           </div>
         </section>
 
-        <!-- 命题规律（按年） -->
-        <section class="kq-card">
-          <h3 class="kq-card-title">命题规律（按年）</h3>
+        <!-- 命题规律（仅汇总视图显示） -->
+        <section v-if="year === '汇总'" class="kq-card">
+          <h3 class="kq-card-title">命题规律</h3>
           <ul class="kq-rule-trend">
             <li v-for="(t, i) in TREND_RULES" :key="i">{{ t }}</li>
           </ul>
