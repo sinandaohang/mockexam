@@ -102,11 +102,22 @@
   width: max-content; margin: 0 auto; color: #222;
 }
 .sheet-row {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--cols, 25), var(--cell));
   gap: 1px;                 /* 竖向红线由背景透出，行内连续 */
   background: var(--line);
   border: 1px solid var(--line); /* 每行自带红色外框 */
+}
+/* 每 8 行在行右下角标注累计字数 */
+.row-mark {
+  position: absolute;
+  right: 1px; bottom: 1px;
+  padding: 0 2px;
+  font-size: 10px; line-height: 1.3;
+  color: var(--line);
+  background: #fff;
+  pointer-events: none;
 }
 .sheet-cell {
   width: var(--cell); height: var(--cell);

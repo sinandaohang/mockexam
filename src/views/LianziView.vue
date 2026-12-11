@@ -27,6 +27,7 @@
         <div class="sheet-grid" :style="{ '--cols': COLS, fontFamily: currentFont.family }">
           <div v-for="(row, ri) in rows" :key="ri" class="sheet-row">
             <div v-for="(ch, ci) in row" :key="ci" class="sheet-cell">{{ ch }}</div>
+            <span v-if="(ri + 1) % 8 === 0" class="row-mark">{{ (ri + 1) * COLS }}字</span>
           </div>
         </div>
         <div class="sheet-foot">共 {{ charCount }} 字</div>
