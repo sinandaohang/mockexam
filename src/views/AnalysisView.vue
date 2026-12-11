@@ -51,7 +51,6 @@
             @click="selectRegion(r)"
           >
             <span class="kq-choice-name">{{ r.name }}</span>
-            <span class="kq-choice-desc">{{ r.note }}</span>
             <span class="kq-choice-arrow">›</span>
           </button>
         </div>
@@ -70,7 +69,6 @@
         <header class="app-head">
           <div class="app-heading">
             <h2 class="app-h2">{{ subject.name }} · {{ region.name }}</h2>
-            <p class="app-sub">{{ region.note }}</p>
           </div>
         </header>
 
