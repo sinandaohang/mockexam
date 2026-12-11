@@ -96,18 +96,20 @@
 
 .sheet-grid {
   --cell: 34px;
-  display: flex; flex-direction: column;
+  --line: #e05252;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 25), var(--cell));
+  gap: 1px;                 /* 红线由背景透出，整张纸连续不断 */
+  background: var(--line);
+  border: 1px solid var(--line);
   width: max-content; margin: 0 auto; color: #222;
 }
-.sheet-row { display: grid; grid-template-columns: repeat(var(--cols, 25), var(--cell)); }
 .sheet-cell {
   width: var(--cell); height: var(--cell);
   display: flex; align-items: center; justify-content: center;
-  border-right: 1px solid #d7dbe0; border-bottom: 1px solid #d7dbe0;
+  background: #fff;         /* 盖住红线，只在 gap 处留出 */
   font-size: calc(var(--cell) * 0.8); line-height: 1; overflow: hidden; user-select: none;
 }
-.sheet-row:first-child .sheet-cell { border-top: 1px solid #d7dbe0; }
-.sheet-row .sheet-cell:first-child { border-left: 1px solid #d7dbe0; }
 
 .sheet-foot { display: flex; justify-content: flex-end; font-size: 12px; color: var(--muted); margin-top: 12px; }
 

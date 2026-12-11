@@ -25,9 +25,7 @@
 
       <div class="sheet-paper">
         <div class="sheet-grid" :style="{ '--cols': COLS, fontFamily: currentFont.family }">
-          <div v-for="(row, ri) in rows" :key="ri" class="sheet-row">
-            <div v-for="(ch, ci) in row" :key="ci" class="sheet-cell">{{ ch }}</div>
-          </div>
+          <div v-for="(ch, i) in flatCells" :key="i" class="sheet-cell">{{ ch }}</div>
         </div>
         <div class="sheet-foot">共 {{ charCount }} 字</div>
       </div>
@@ -79,6 +77,9 @@ const rows = computed(() => {
   while (out.length < MIN_ROWS) out.push(new Array(COLS).fill(""));
   return out;
 });
+
+// 摊平成一维格子序列，交给单个 grid 渲染（每行恰好 COLS 个，天然换行）
+const flatCells = computed(() => rows.value.flat());
 
 const charCount = computed(
   () => Array.from(text.value || "").filter((c) => c !== "\n" && c !== " ").length
