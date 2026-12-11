@@ -24,7 +24,7 @@
           type="range"
           class="size-range"
           min="14"
-          max="32"
+          max="40"
           step="1"
         />
         <span class="size-value">{{ fontSize }}px</span>
@@ -50,13 +50,13 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 
 const FONTS = [
-  { key: "shoushu", label: "手书体", family: '"LianziShoushu", cursive' },
-  { key: "hardpen", label: "硬笔行书", family: '"LianziHardPen", "KaiTi", cursive' },
-  { key: "zhushi", label: "竹石体", family: '"LianziZhushi", cursive' },
-  { key: "hanchan", label: "寒蝉体", family: '"LianziHanchan", cursive' },
+  { key: "shoushu", label: "手书体", size: 28, family: '"LianziShoushu", cursive' },
+  { key: "hardpen", label: "硬笔行书", size: 32, family: '"LianziHardPen", "KaiTi", cursive' },
+  { key: "zhushi", label: "竹石体", size: 28, family: '"LianziZhushi", cursive' },
+  { key: "hanchan", label: "寒蝉体", size: 36, family: '"LianziHanchan", cursive' },
 ];
 
 const COLS = 25; // 固定每行 25 字
@@ -64,9 +64,14 @@ const MIN_ROWS = 10;
 
 const fontKey = ref("shoushu");
 const text = ref("");
-const fontSize = ref(28); // 字号（px），滑块实时调整
+const fontSize = ref(FONTS[0].size); // 字号（px），滑块实时调整
 
 const currentFont = computed(() => FONTS.find((f) => f.key === fontKey.value) || FONTS[0]);
+
+// 切换字体时自动套用该字体的推荐字号
+watch(fontKey, () => {
+  fontSize.value = currentFont.value.size;
+});
 
 // 把文字排成「每行 COLS 个格子」，回车强制换行，不足补齐空格
 const rows = computed(() => {
