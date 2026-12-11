@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 dist/
 .DS_Store
+
+# 本地研究数据：独立本地 git 仓库管理，主仓库不跟踪、不推送
+/research/
