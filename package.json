@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "affairs:update": "node server/affairs/update.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
+    "parse5": "^7.3.0",
+    "pg": "^8.23.1",
     "pinia": "^2.2.2",
     "vue": "^3.5.6",
     "vue-router": "^4.4.5"

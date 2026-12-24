@@ -8,7 +8,7 @@
         <header class="app-head">
           <div class="app-heading">
             <h2 class="app-h2">选择科目</h2>
-            <p class="app-sub">查看各科目的题型分布与年度趋势</p>
+            <p class="app-sub">查看题型分布、年度趋势与最新时政</p>
           </div>
         </header>
         <div class="kq-choice-list">
@@ -35,8 +35,7 @@
         </nav>
         <header class="app-head">
           <div class="app-heading">
-            <h2 class="app-h2">选择试卷类别</h2>
-            <p class="app-sub">当前支持：{{ subject.name }}</p>
+            <h2 class="app-h2">{{ subject.name }}</h2>
           </div>
         </header>
         <div class="kq-choice-list">
@@ -48,9 +47,11 @@
             @click="selectRegion(r)"
           >
             <span class="kq-choice-name">{{ r.name }}</span>
+            <span class="kq-choice-desc">查看真题、题型分布与年度趋势</span>
             <span class="kq-choice-arrow">›</span>
           </button>
         </div>
+        <CurrentAffairs v-if="subject.key === 'zzll'" />
       </template>
 
       <!-- 步骤三：分布报告 -->
@@ -252,16 +253,18 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import { useRoute } from "vue-router";
 import { SUBJECTS, SECTOR_COLORS } from "../data/kqfx";
 import { TEXTBOOK_NOTES } from "../data/kqfx-textbook-notes";
 import { supabase } from "../lib/supabase";
 import Masthead from "../components/Masthead.vue";
+import CurrentAffairs from "../components/CurrentAffairs.vue";
 import KnowledgeMap from "../components/KnowledgeMap.vue";
 
 const KQ_SOURCE_ID = "kqfx-zzll-gk-std";
 
 const subjects = SUBJECTS;
-const subjectKey = ref("");
+const subjectKey = ref(useRoute().query.subject === "zzll" ? "zzll" : "");
 const regionKey = ref("");
 const year = ref("汇总");
 

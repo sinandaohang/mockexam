@@ -51,6 +51,18 @@ npm run build    # 产物在 dist/
 npm run preview  # 预览构建产物
 ```
 
+## 政治理论 · 最新时政
+
+登录[政治理论](https://sinandaohang.github.io/mockexam/#/analysis?subject=zzll)，在「最新时政 → 设置」查看上次检查时间。管理员点「立即更新」后，其他用户刷新列表即可看到新资料。
+
+GitHub Pages 从独立的 Vercel 时政接口读取公开资料。服务端用 Supabase Auth 验证更新请求的身份，并将用户 ID 与生产环境中的 `AFFAIRS_ADMIN_ID` 比对。专用连接 `AFFAIRS_DB_URL` 仅需时政表的 SELECT、INSERT 和相关 schema、序列的 USAGE 权限。两个变量均在服务端配置。数据库接口不可用时展示内置资料或保留已加载的列表。
+
+本机维护时，在项目的 `.env.local` 中配置服务端 `DATABASE_URL`，与常识题库共用 Neon 连接。运行 `npm run dev`，登录后进入「考情分析 → 政治理论 → 最新时政 → 设置」，点击「立即更新」。也可直接运行 `npm run affairs:update`。首次更新会建立独立的 `current_affairs` schema，导入内置资料。打开页面只读取数据库，点击按钮才会联网拉取。本机写入接口仅接受本机同源请求。
+
+更新范围包括《求是》当期目录、中央全会公报、全国两会政府工作报告、新华网考察调研以及上海、湖北两地统计公报。收录目录中可识别的 2024 年以来的链接，《求是》新增文章按当期目录发布日期展示。数据表 `articles` 保存分类、标题、来源、日期和网址，按网址或同类别去空格标题去重，保留已有记录。`updates` 保存每次检查的时间、新增数及失败来源。个别来源不可用时可稍后重试。
+
+前端随现有 Pages 工作流部署。修改线上 API 后，运行 `node scripts/stage_affairs.mjs`，进入其输出的临时目录，执行 `vercel link --project sinandaohang-affairs --yes` 并确认目标项目后执行 `vercel deploy --prod`。运行 `node --test server/affairs/*.test.mjs` 可离线检查解析、权限和接口行为。
+
 ## Supabase 配置
 
 1. 公开的 Project URL 与 publishable/anon 密钥填在 `src/lib/supabase.js`（可放前端；**切勿**把 service_role 写进前端）。
